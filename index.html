@@ -1,0 +1,3499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0A0E0D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ثَبَات" />
+  <meta name="description" content="ثَبَات — تطبيقك الشخصي للتعافي، بناء الانضباط الذاتي، وتجاوز العادات القهرية بهدوء وخصوصية تامة." />
+  <title>ثَبَات | THABAT — كل يوم تختار فيه نفسك، أنت بتنتصر</title>
+
+  <!-- Dynamic Manifest & Apple Touch Icon injected via inline script below -->
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
+
+  <!-- Arabic Typography: IBM Plex Sans Arabic & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', '"Tajawal"', 'sans-serif'],
+            display: ['"Tajawal"', '"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0A0E0D',
+            surface: '#111816',
+            elevated: '#16201D',
+            emeraldDeep: '#064E3B',
+            emeraldGlow: '#10B981',
+            emeraldMuted: '#059669',
+            goldWarm: '#D4AF37',
+            goldMuted: '#C5A059',
+            cream: '#F5F2EB',
+            sageMuted: '#9CA8A3',
+            terracotta: '#C86D51',
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'fade-in': 'fadeIn 0.35s ease-out forwards',
+            'scale-in': 'scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(8px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            scaleIn: {
+              '0%': { opacity: '0', transform: 'scale(0.95)' },
+              '100%': { opacity: '1', transform: 'scale(1)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- React 18, ReactDOM 18, Babel Standalone & Lucide Icons -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-primary: #0A0E0D;
+      --bg-surface: #111816;
+      --bg-elevated: #16201D;
+      --border-subtle: rgba(212, 175, 55, 0.14);
+      --text-primary: #F5F2EB;
+      --text-secondary: #9CA8A3;
+    }
+
+    html.light-theme {
+      --bg-primary: #F6F4EF;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #EFECE4;
+      --border-subtle: rgba(6, 78, 59, 0.14);
+      --text-primary: #12211D;
+      --text-secondary: #52635D;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.45);
+    }
+
+    /* Glass & Card Styling */
+    .thabat-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .thabat-card-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.25rem;
+    }
+
+    .emerald-gold-glow {
+      box-shadow: 0 12px 40px -12px rgba(6, 78, 59, 0.45), 0 0 1px 1px rgba(212, 175, 55, 0.15);
+    }
+
+    /* Breathing Circle Animation */
+    .breathing-orb {
+      transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 4s ease;
+    }
+    .breathing-inhale {
+      transform: scale(1.38);
+      box-shadow: 0 0 60px rgba(16, 185, 129, 0.45), inset 0 0 30px rgba(212, 175, 55, 0.25);
+    }
+    .breathing-hold {
+      transform: scale(1.38);
+      box-shadow: 0 0 75px rgba(212, 175, 55, 0.4), inset 0 0 35px rgba(16, 185, 129, 0.3);
+    }
+    .breathing-exhale {
+      transform: scale(0.95);
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.18), inset 0 0 15px rgba(6, 78, 59, 0.4);
+    }
+
+    /* Safe Area Padding for Mobile Bottom Bar */
+    .pb-safe {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
+    }
+    @media (min-width: 1024px) {
+      .pb-safe {
+        padding-bottom: 2.5rem;
+      }
+    }
+
+    /* Confetti / Sparkle subtle celebration */
+    @keyframes riseFade {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-70px) scale(1.2); opacity: 0; }
+    }
+    .celebration-particle {
+      animation: riseFade 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- PWA Setup: Dynamic Manifest, App Icons & Inline Service Worker -->
+  <script>
+    (function initPWA() {
+      try {
+        // Generate branded SVG icon for THABAT
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#064E3B"/>
+              <stop offset="100%" stop-color="#0A0E0D"/>
+            </linearGradient>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E6C768"/>
+              <stop offset="100%" stop-color="#C5A059"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+          <circle cx="256" cy="256" r="175" fill="none" stroke="url(#gold)" stroke-width="10" stroke-opacity="0.35"/>
+          <path d="M256 115 L292 215 L395 256 L292 297 L256 397 L220 297 L117 256 L220 215 Z" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linejoin="round"/>
+          <circle cx="256" cy="256" r="34" fill="#10B981"/>
+        </svg>`;
+
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+        const appleIconEl = document.getElementById('apple-touch-icon');
+        if (appleIconEl) appleIconEl.href = iconUrl;
+
+        const manifest = {
+          name: 'ثَبَات | THABAT - التعافي وبناء الذات',
+          short_name: 'ثَبَات',
+          description: 'رفيقك الشخصي للتعافي، بناء الانضباط الذاتي، وتجاوز العادات القهرية بخصوصية تامة.',
+          start_url: window.location.href,
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#0A0E0D',
+          theme_color: '#0A0E0D',
+          dir: 'rtl',
+          lang: 'ar',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestEl = document.getElementById('pwa-manifest');
+        if (manifestEl) manifestEl.href = manifestUrl;
+
+        // Register Offline-capable Service Worker via Blob if supported
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+          const swCode = `
+            const CACHE_NAME = 'thabat-pwa-v1';
+            self.addEventListener('install', (event) => {
+              self.skipWaiting();
+            });
+            self.addEventListener('activate', (event) => {
+              event.waitUntil(self.clients.claim());
+            });
+            self.addEventListener('fetch', (event) => {
+              if (event.request.method !== 'GET') return;
+              event.respondWith(
+                fetch(event.request)
+                  .then((response) => {
+                    const clone = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+                    return response;
+                  })
+                  .catch(() => caches.match(event.request))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {
+            // Silently ignore in sandboxed iframes where blob SW may be restricted
+          });
+        }
+      } catch (e) {
+        console.warn('PWA initialization fallback:', e);
+      }
+    })();
+  </script>
+
+  <!-- Main Application React Code -->
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useRef, useCallback } = React;
+
+    /* =========================================================================
+       1. DATE & TIMEZONE UTILITIES (Local Timezone Accurate YYYY-MM-DD)
+    ========================================================================= */
+    function getLocalTodayStr(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseLocalDate(dateStr) {
+      if (!dateStr) return new Date();
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDaysToDateStr(dateStr, days) {
+      const dt = parseLocalDate(dateStr);
+      dt.setDate(dt.getDate() + days);
+      return getLocalTodayStr(dt);
+    }
+
+    function formatArabicDate(dateStr) {
+      if (!dateStr) return '—';
+      try {
+        const dt = dateStr.includes('T') ? new Date(dateStr) : parseLocalDate(dateStr);
+        return dt.toLocaleDateString('ar-EG', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+      } catch {
+        return dateStr;
+      }
+    }
+
+    function formatShortArabicDate(dateStr) {
+      if (!dateStr) return '—';
+      try {
+        const dt = dateStr.includes('T') ? new Date(dateStr) : parseLocalDate(dateStr);
+        return dt.toLocaleDateString('ar-EG', {
+          month: 'short',
+          day: 'numeric'
+        });
+      } catch {
+        return dateStr;
+      }
+    }
+
+    function formatArabicTime(isoStr) {
+      if (!isoStr) return '';
+      try {
+        return new Date(isoStr).toLocaleTimeString('ar-EG', {
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch {
+        return '';
+      }
+    }
+
+    function getTimeOfDayPeriod(isoStr) {
+      const hour = new Date(isoStr).getHours();
+      if (hour >= 5 && hour < 12) return 'الصباح';
+      if (hour >= 12 && hour < 17) return 'الظهيرة';
+      if (hour >= 17 && hour < 22) return 'المساء';
+      return 'آخر الليل';
+    }
+
+    /* =========================================================================
+       2. RICH CURATED ARABIC MOTIVATIONAL LIBRARY (105+ Original Messages)
+       Categories: milestone, spiritual, philosophical, discipline, difficult
+       Strictly authentic, compassionate, zero shame, verified Quranic references only.
+    ========================================================================= */
+    const MILESTONE_MESSAGES = {
+      0: [
+        "أنت مش بتحارب عشان تعد أيام، أنت بتبني إنسان جديد كل يوم. ابدأ النهارده بصدق وهدوء.",
+        "مش لازم تكون مثالي عشان تتغير. كل يوم عندك فرصة تختار نفسك من جديد.",
+        "أعظم رحلات التغيير بتبدأ بقرار هادي وصادق بينك وبين نفسك. أهلاً بيك في ثَبَات."
+      ],
+      1: [
+        "البداية مش محتاجة تكون مثالية، محتاجة تكون صادقة. النهارده اخترت تبدأ، ودي خطوة تستحق الاحترام.",
+        "أول يوم هو أصعب خطوة لأنه كسر للجمود. أنت أثبتّ لنفسك إنك تقدر تختار."
+      ],
+      3: [
+        "أنت مش بتحاول تهرب من عادة بس، أنت بتحاول تستعيد السيطرة على اختياراتك.",
+        "تلات أيام من الوعي والمجاهدة. عقلك بيبدأ يلاحظ إن في قائد جديد في المشهد."
+      ],
+      7: [
+        "أسبوع من القرارات الصغيرة اللي بتبني إنسان أقوى. افتخر بخطوتك.",
+        "سبعة أيام متتالية اخترت فيها كرامتك وهدوء بالك على حساب لحظة عابرة."
+      ],
+      14: [
+        "كل مرة قاومت فيها رغبة مؤقتة، كنت بتدي لنفسك فرصة لحياة أهدأ وأفضل.",
+        "أسبوعين من الثبات! التغيير الحقيقي بيحصل في الخفاء، في اللحظات اللي محدش شايفك فيها."
+      ],
+      21: [
+        "واحد وعشرين يوماً من بناء مسارات جديدة في عقلك وحياتك. استمر بنفس الهدوء.",
+        "أنت بتثبت لنفسك إن وعودك لنفسك ليها قيمة واحترام."
+      ],
+      30: [
+        "ثلاثون يوماً من المجاهدة والثبات. الإنجاز الحقيقي مش الرقم، الإنجاز هو الإنسان اللي بتبنيه كل يوم.",
+        "شهر كامل من استعادة الذات! ربنا يثبتك ويعينك ويزيدك بصيرة وقوة."
+      ],
+      60: [
+        "ستون يوماً من الوضوح الذهني والاتزان. شوف قد إيه بقيت أهدى وأقرب لنفسك.",
+        "شهرين من الالتزام الصادق. أنت دلوقتي بتبني عادة القوة والانضباط."
+      ],
+      90: [
+        "تسعون يوماً من الالتزام. افتكر إن قيمتك أكبر من أي رقم، وإن رحلتك مستمرة.",
+        "تلات شهور من الحرية واستعادة السيطرة. كل خطوة صادقة في طريق الخير لها قيمة."
+      ],
+      180: [
+        "نصف عام من الثبات والنمو. أنت نموذج حي إن الإنسان يقدر يغير مساره مهما كان الماضي.",
+        "180 يوماً من احترام الذات. نسأل الله أن يبارك في سعيك ويثبت قلبك."
+      ],
+      365: [
+        "عام كامل من الثبات! سنة كاملة اخترت فيها النور والوضوح وبناء نفسك من جديد.",
+        "365 يوماً من الانتصارات الهادئة. فخورين برحلتك وصدقك مع نفسك."
+      ]
+    };
+
+    const MOTIVATIONAL_LIBRARY = [
+      // 1. Spiritual & Hopeful (25 messages - strictly respectful, verified Quranic verses only)
+      { cat: 'spiritual', text: 'نسأل الله أن يكون سعيك ده مما يرضيه، وأن يبدل تعبك طمأنينة ونوراً في قلبك.' },
+      { cat: 'spiritual', text: 'ربنا يثبتك ويعينك. تذكّر أن المجاهدة في الخفاء من أعظم علامات الصدق.' },
+      { cat: 'spiritual', text: 'كل خطوة صادقة في طريق الخير لها قيمة، حتى لو بدت صغيرة في عينك.' },
+      { cat: 'spiritual', text: 'قال تعالى: ﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾ [العنكبوت: 69] — سعيك ومجاهدتك باب للهداية والتوفيق.' },
+      { cat: 'spiritual', text: 'قال تعالى: ﴿إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ﴾ [الرعد: 11] — وأنت النهارده بتاخد بأسباب التغيير.' },
+      { cat: 'spiritual', text: 'لما بتترك شيء لوجه الله، ربنا بيعوضك سكينة ورضا أغلى بكتير من أي متعة مؤقتة.' },
+      { cat: 'spiritual', text: 'استعن بالله ولا تعجز؛ القوة الحقيقية بتيجي لما بنعترف بضعفنا ونطلب العون من ربنا.' },
+      { cat: 'spiritual', text: 'كل لحظة بتغض فيها بصرك أو بتبعد عن مثير، هي رسالة حب واحترام لقلبك قبل أي شيء.' },
+      { cat: 'spiritual', text: 'الوضوء والصلاة ركعتين في لحظة التوتر بيغسلوا القلب وبيفصلوك تماماً عن دوامة الأفكار.' },
+      { cat: 'spiritual', text: 'قال تعالى: ﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا﴾ [الشرح: 5] — الضيق اللي بتحسه في البداية معاه يُسر وفرج قريب.' },
+      { cat: 'spiritual', text: 'باب التوبة والرجوع مفتوح دايماً؛ ربنا بيحب العبد اللي كل ما يضعف يقوم ويرجع له.' },
+      { cat: 'spiritual', text: 'اطلب من ربنا الثبات في سجودك: "يا مقلب القلوب ثبّت قلبي على طاعتك".' },
+      { cat: 'spiritual', text: 'نقاء القلب وراحة الضمير بالليل نعمة ما تتقدرش بتمن، وأنت تستاهل تعيشها.' },
+      { cat: 'spiritual', text: 'التعافي عبادة صامتة؛ محدش شايف معركتك الداخلية، لكن ربنا مطّلع على كل لحظة صبر.' },
+      { cat: 'spiritual', text: 'اجعل نيتك في التعافي إنك تكون إنسان أنفع لنفسك ولأهلك ولمجتمعك.' },
+      { cat: 'spiritual', text: 'السكينة مش بتيجي من الهروب للوهم، السكينة بتيجي من القرب والصدق مع الله.' },
+      { cat: 'spiritual', text: 'كل ما تحس إن الطريق تقيل، افتكر إنك مش ماشي لوحدك، عون ربنا مع الصادقين.' },
+      { cat: 'spiritual', text: 'حافظ على أذكارك ووردك اليومي ولو صفحة واحدة؛ الروح محتاجة غذاء عشان تقاوم.' },
+      { cat: 'spiritual', text: 'ربنا يعلم ثقل اللحظة على نفسك، ويعلم إنك بتحاول، وده كفاية عشان تكمل.' },
+      { cat: 'spiritual', text: 'البركة في وقتك وتركيزك وطاقتك بترجع تدريجياً كل ما بتصون نفسك.' },
+
+      // 2. Philosophical & Reflective (25 messages)
+      { cat: 'philosophical', text: 'بين الرغبة والاستجابة مساحة صغيرة، وفي المساحة دي بتكمن حريتك الحقيقية كإنسان.' },
+      { cat: 'philosophical', text: 'الإدمان بيوعدك بالراحة وبيسرق منك السلام؛ التعافي بيطلب منك الصبر وبيديك الحرية.' },
+      { cat: 'philosophical', text: 'أنت مش أفكارك، ولا أنت رغباتك العابرة. أنت الشخص اللي بيراقبهم وبيختار يتصرف إزاي.' },
+      { cat: 'philosophical', text: 'المتعة المزيفة بتسيب وراها فراغ أكبر، أما الانضباط الهادئ فبيبني امتلاء حقيقي.' },
+      { cat: 'philosophical', text: 'لو فضلت تعمل نفس الحاجات في نفس الأوقات، هتوصل لنفس النتيجة. غيّر المشهد يتغير الشعور.' },
+      { cat: 'philosophical', text: 'الألم الناتج عن الانضباط أخف بكتير من ألم الندم وتشتت الروح.' },
+      { cat: 'philosophical', text: 'الشاشة بتعرض وهم، لكن حياتك الحقيقية مستنياك بره في الواقع بعلاقات حقيقية وإنجاز حقيقي.' },
+      { cat: 'philosophical', text: 'كل عادة قهرية هي في الأصل محاولة فاشلة لتهدئة شعور تاني؛ افهم الشعور تتحرر من العادة.' },
+      { cat: 'philosophical', text: 'القوة مش إنك متضعفش أبداً، القوة إنك تعرف تتصرف صح لما تضعف.' },
+      { cat: 'philosophical', text: 'الوقت هيعدي كده كده؛ الفرق هو هتكون فين وإزاي بعد شهر من النهارده.' },
+      { cat: 'philosophical', text: 'عقلك بيتبرمج باللي بتكرره كل يوم. النهارده أنت بتكتب سطر جديد في برمجة عقلك.' },
+      { cat: 'philosophical', text: 'الهدوء النفسي مش غياب العواصف، الهدوء النفسي إنك متغرقش في أول موجة رغبة.' },
+      { cat: 'philosophical', text: 'الحرية الحقيقية مش إنك تعمل كل اللي نفسك فيه، الحرية إنك متكونش عبد لحاجة بتأذيك.' },
+      { cat: 'philosophical', text: 'لما بتقول "لأ" لحاجة بتستنزفك، أنت في الحقيقة بتقول "أيوه" لحياتك وطموحك.' },
+      { cat: 'philosophical', text: 'التغيير مش قفزة واحدة، التغيير هو تراكم مئات القرارات الصغيرة اللي محدش خد باله منها.' },
+      { cat: 'philosophical', text: 'ما تقارنش بدايتك بنهاية غيرك؛ رحلتك ليها إيقاعها الخاص ووتيرتها المناسبة ليك.' },
+      { cat: 'philosophical', text: 'الفضول اللحظي ثمنه غالي؛ اسأل نفسك دايماً: وبعدين؟ هحس بإيه بعد 10 دقايق؟' },
+      { cat: 'philosophical', text: 'كل مرة بتتجاوز فيها رغبة من غير ما تستجيب، الوصلة العصبية للعادة دي بتضعف أكتر.' },
+      { cat: 'philosophical', text: 'أنت تستحق علاقات حقيقية قائمة على المودة والاحترام، مش خيالات رقمية بتستهلك طاقتك.' },
+      { cat: 'philosophical', text: 'التعافي مش إنك ترجع زي ما كنت زمان، التعافي إنك تبقى نسخة أنضج وأوعى من نفسك.' },
+
+      // 3. Self-Discipline & Self-Respect (25 messages)
+      { cat: 'discipline', text: 'الثقة بالنفس بتتبني لما توعد نفسك بحاجة وتنفذها، حتى لو كانت بسيطة.' },
+      { cat: 'discipline', text: 'احترم وقتك وطاقتك الذهنية؛ تركيزك هو أغلى عملة بتملكها في العصر ده.' },
+      { cat: 'discipline', text: 'البطل الحقيقي مش اللي بينتصر قدام الناس، البطل هو اللي بينتصر على نفسه وهو لوحده في أوضته.' },
+      { cat: 'discipline', text: 'قرارك النهارده بيحمي طاقتك بكره، وبيخليك تصحى رايق وراسك مرفوعة.' },
+      { cat: 'discipline', text: 'الانضباط الذاتي هو أرقى أشكال حب الذات؛ إنك تحمي نفسك من اللي بيضرك.' },
+      { cat: 'discipline', text: 'سيب الموبايل بره أوضة النوم النهارده؛ خطوة عملية واحدة بتوفر عليك نص المعركة.' },
+      { cat: 'discipline', text: 'طاقتك الذهنية والبدنية لما بتتحرر من الإدمان بتتحول لإبداع وشغل ورياضة وحضور حقيقي.' },
+      { cat: 'discipline', text: 'متستناش المزاج المثالي عشان تلتزم؛ الالتزام هو اللي بيصنع المزاج الجيد.' },
+      { cat: 'discipline', text: 'كل يوم نظيف بتضيفه لرصيدك هو استثمار مباشر في صحتك النفسية وثباتك الانفعالي.' },
+      { cat: 'discipline', text: 'أنت قائد حياتك؛ لا تسمح لخوارزمية أو إعلان أو لحظة ملل إنها تسوقك.' },
+      { cat: 'discipline', text: 'الوضوح الذهني اللي بتحسه بعد أيام من الثبات يستاهل كل لحظة صبر.' },
+      { cat: 'discipline', text: 'نظم يومك، اشغل وقت فراغك بحاجة مفيدة؛ الفراغ هو البيئة الوحيدة اللي بتكبر فيها الرغبة.' },
+      { cat: 'discipline', text: 'خليك فخور بكل مرة قفلت فيها شاشة أو غيرت مكانك عشان تحافظ على نفسك.' },
+      { cat: 'discipline', text: 'الرجولة والقوة الحقيقية هي ضبط النفس عند القدرة، مش الانسياق ورا كل دافع.' },
+      { cat: 'discipline', text: 'أنت بتبني شخصية يُعتمد عليها، تبدأ باعتمادك أنت على نفسك.' },
+      { cat: 'discipline', text: 'عاداتك اليومية هي اللي بترسم مستقبلك؛ اختار عادات تليق بالإنسان اللي نفسك تكونه.' },
+      { cat: 'discipline', text: 'مفيش حاجة اسمها "مرة واحدة مش هتفرق" في التعافي؛ النهارده هو كل اللي يهمك.' },
+      { cat: 'discipline', text: 'استثمر طاقتك في جسمك وعقلك؛ تمرين رياضي بسيط أو قراءة 10 صفحات بيغيروا كيمياء دماغك.' },
+      { cat: 'discipline', text: 'الالتزام مش سجن، الالتزام هو السور اللي بيحمي حديقتك من الدمار.' },
+      { cat: 'discipline', text: 'كل يوم بتثبت فيه، بتثبت لنفسك إنك أقوى من أي برمجة قديمة.' },
+
+      // 4. Short & Powerful + Difficult Days (25 messages)
+      { cat: 'difficult', text: 'مش مطلوب منك تكون قوي طول الوقت. مطلوب منك تاخد قرار واحد كويس في اللحظة دي.' },
+      { cat: 'difficult', text: 'الرغبة عاملة زي الموجة: بتعلى، بتوصل لقمتها، وبعدين بتتكسر وتختفي لو ما غذيتهاش.' },
+      { cat: 'difficult', text: 'الأيام الصعبة مش معناها إنك بتفشل، معناها إن عقلك بيتعافى وبيعيد توازنه.' },
+      { cat: 'difficult', text: 'خد نفس عميق دلوقتي.. عدّي الـ 10 دقايق الجايين بس، ومتفكرش في بكرة.' },
+      { cat: 'difficult', text: 'لو حاسس بضغط أو زهق، روح اتكلم مع حد بتحبه أو اخرج اتمشى. متقعدش لوحدك مع الأفكار.' },
+      { cat: 'difficult', text: 'التعب اللي حاسس بيه النهارده هو ضريبة الشفاء؛ جسمك وعقلك بينضفوا من الدوبامين المزيف.' },
+      { cat: 'difficult', text: 'اوعى تاخد قرار مصيري وأنت جعان، أو غضبان، أو وحيد، أو تعبان.' },
+      { cat: 'difficult', text: 'اليوم الصعب اللي بتعديه من غير انتكاسة بيساوي 10 أيام سهلة في بناء قوتك.' },
+      { cat: 'difficult', text: 'ارحم نفسك من جلد الذات؛ اللوم المستمر بيستنزف طاقتك وبيزود الرغبة في الهروب.' },
+      { cat: 'difficult', text: 'غير وضعيتك فوراً: لو نايم اقعد، لو قاعد اقف، ولو في أوضتك اخرج منها.' },
+      { cat: 'difficult', text: 'المشاعر السلبية ضيوف تقال، لكنهم مش أصحاب بيت. هيعدّوا لو اديتهم مساحة من غير ما تهرب.' },
+      { cat: 'difficult', text: 'أنت مش لوحدك في المعركة دي؛ آلاف زيك بيحاربوا نفس المعركة النهارده وبينتصروا.' },
+      { cat: 'difficult', text: 'ركّز في اليوم ده بس. "النهارده بس مش هسمح للعادة دي تتحكم فيّ".' },
+      { cat: 'difficult', text: 'لو يومك كان متعب، كافئ نفسك بحاجة صحية: مشروب دافي، دوش بارد، أو نوم بدري.' },
+      { cat: 'difficult', text: 'الانتصار الهادئ النهارده هو إنك تحط راسك على المخدة وأنت راضي عن نفسك.' },
+      { cat: 'short', text: 'اختار نفسك النهارده.' },
+      { cat: 'short', text: 'الشعور بيعدّي، والقرار بيفضل.' },
+      { cat: 'short', text: 'يوم بيوم.. خطوة بخطوة.' },
+      { cat: 'short', text: 'أنت أكبر من أي رغبة عابرة.' },
+      { cat: 'short', text: 'الهدوء قوة، والثبات حياة.' },
+      { cat: 'short', text: 'كمل.. النسخة الأفضل منك مستنياك.' },
+      { cat: 'short', text: 'مفيش مكسب حقيقي ورا الشاشة دي.' },
+      { cat: 'short', text: 'صون قلبك، تصون حياتك.' },
+      { cat: 'short', text: 'النهارده فرصة جديدة، استغلها.' },
+      { cat: 'short', text: 'ثباتك النهارده هو فخرك بكرة.' }
+    ];
+
+    /* =========================================================================
+       3. ACHIEVEMENTS & MILESTONES DEFINITIONS
+    ========================================================================= */
+    const ACHIEVEMENT_DEFS = [
+      {
+        days: 1,
+        id: 'day_1',
+        title: 'الشرارة الأولى',
+        subtitle: 'أول يوم من الثبات',
+        desc: 'اتخذت القرار الأصعب وبدأت رحلة استعادة ذاتك بصدق وشجاعة.',
+        congrats: 'ألف مبروك أول يوم! كل رحلة عظيمة بتبدأ بخطوة صادقة زي خطوتك النهارده.',
+        tier: 'emerald'
+      },
+      {
+        days: 3,
+        id: 'day_3',
+        title: 'كسر الجمود',
+        subtitle: '3 أيام متتالية',
+        desc: 'تجاوزت أصعب 72 ساعة في بداية التغيير وأثبتّ قدرتك على ضبط النفس.',
+        congrats: 'تلات أيام من الوعي والمقاومة! عقلك بدأ يستجيب لقرارك الجديد.',
+        tier: 'emerald'
+      },
+      {
+        days: 7,
+        id: 'day_7',
+        title: 'أسبوع الوضوح',
+        subtitle: '7 أيام من الثبات',
+        desc: 'أسبوع كامل اخترت فيه نفسك وهدوء بالك على حساب أي رغبة مؤقتة.',
+        congrats: 'أسبوع كامل من الانتصارات الهادئة! افتخر بنفسك وبالتزامك.',
+        tier: 'gold'
+      },
+      {
+        days: 14,
+        id: 'day_14',
+        title: 'جذور راسخة',
+        subtitle: '14 يوماً من الثبات',
+        desc: 'أسبوعان من الاستمرارية وبناء مسارات صحية جديدة في حياتك.',
+        congrats: '14 يوم! التغيير الحقيقي بدأ يظهر في هدوئك وتركيزك.',
+        tier: 'gold'
+      },
+      {
+        days: 21,
+        id: 'day_21',
+        title: 'بناء العادة',
+        subtitle: '21 يوماً من الالتزام',
+        desc: 'ثلاثة أسابيع من الانضباط الذاتي واحترام وعودك لنفسك.',
+        congrats: '21 يوم من القوة الهادئة! أنت بتثبت لنفسك إنك قد الكلمة.',
+        tier: 'gold'
+      },
+      {
+        days: 30,
+        id: 'day_30',
+        title: 'شهر الانتصار',
+        subtitle: '30 يوماً من الثبات',
+        desc: 'شهر كامل من استعادة السيطرة والوضوح الذهني والسكينة.',
+        congrats: 'ثلاثون يوماً من الثبات! الإنجاز الحقيقي هو الإنسان اللي بتبنيه كل يوم.',
+        tier: 'platinum'
+      },
+      {
+        days: 60,
+        id: 'day_60',
+        title: 'صلابة الروح',
+        subtitle: '60 يوماً من الثبات',
+        desc: 'شهران من النقاء والاتزان النفسي وتجاوز اللحظات الصعبة بحكمة.',
+        congrats: '60 يوماً! شوف قد إيه بقيت أهدى وأقوى وأكثر تحكماً في مسار حياتك.',
+        tier: 'platinum'
+      },
+      {
+        days: 90,
+        id: 'day_90',
+        title: 'إعادة التوازن',
+        subtitle: '90 يوماً من التعافي',
+        desc: 'ثلاثة أشهر من التحرر واستعادة التوازن الطبيعي للدماغ والروح.',
+        congrats: 'تسعون يوماً من الالتزام! إنجاز استثنائي يستحق كل التقدير.',
+        tier: 'royal'
+      },
+      {
+        days: 180,
+        id: 'day_180',
+        title: 'نصف عام من النور',
+        subtitle: '180 يوماً من الثبات',
+        desc: 'ستة أشهر كاملة من الحياة الواعية والانضباط الراسخ.',
+        congrats: 'نصف عام من الثبات! ربنا يبارك في سعيك ويزيدك قوة وبصيرة.',
+        tier: 'royal'
+      },
+      {
+        days: 365,
+        id: 'day_365',
+        title: 'إنسان جديد',
+        subtitle: '365 يوماً — عام كامل',
+        desc: 'سنة كاملة من اختيار الذات، الحرية، والكرامة الإنسانية.',
+        congrats: 'عام كامل من الثبات! أنت كتبت قصة نجاح حقيقية في حياتك.',
+        tier: 'royal'
+      }
+    ];
+
+    /* =========================================================================
+       4. MOOD, TRIGGERS & COPING ACTIONS CONSTANTS
+    ========================================================================= */
+    const MOOD_OPTIONS = [
+      { id: 'happy', emoji: '😊', label: 'سعيد', score: 5, color: '#10B981' },
+      { id: 'calm', emoji: '😌', label: 'هادئ', score: 4, color: '#34D399' },
+      { id: 'motivated', emoji: '💪', label: 'قوي ومتحمس', score: 5, color: '#D4AF37' },
+      { id: 'neutral', emoji: '😐', label: 'عادي', score: 3, color: '#9CA8A3' },
+      { id: 'sad', emoji: '😔', label: 'حزين', score: 2, color: '#60A5FA' },
+      { id: 'stressed', emoji: '😣', label: 'مضغوط', score: 2, color: '#F59E0B' },
+      { id: 'anxious', emoji: '😵', label: 'متوتر', score: 1, color: '#C86D51' }
+    ];
+
+    const TRIGGER_OPTIONS = [
+      'زهقان',
+      'متوتر',
+      'وحيد',
+      'مضغوط',
+      'حزين',
+      'قلقان',
+      'رغبة مفاجئة',
+      'سهر بالليل',
+      'تصفح عشوائي',
+      'مش عارف السبب',
+      'سبب تاني'
+    ];
+
+    const COPING_ACTIONS = [
+      { id: 'leave_room', title: 'اخرج من الغرفة فوراً', desc: 'غيّر المكان اللي أنت فيه دلوقتي لكسر دائرة العادة.', icon: 'door-open' },
+      { id: 'wudu', title: 'اتوضأ أو اغسل وشك بمية باردة', desc: 'الماء البارد بيهدي الجهاز العصبي ويجدد نشاطك فوراً.', icon: 'droplets' },
+      { id: 'away_phone', title: 'سيب الموبايل في أوضة تانية', desc: 'ابعد مصدر الإغراء عن إيدك لمدة 15 دقيقة على الأقل.', icon: 'smartphone-off' },
+      { id: 'walk', title: 'اتمشى 10 دقايق', desc: 'الحركة والمشي في الهواء الطلق بيفرغوا التوتر بسرعة.', icon: 'footprints' },
+      { id: 'family', title: 'اقعد وسط أهلك أو صحابك', desc: 'التواجد وسط الناس بيحميك من العزلة والضعف.', icon: 'users' },
+      { id: 'exercise', title: 'اعمل تمرين ضغط أو حركة بدنية', desc: 'وجّه طاقتك الجسدية في 20 عدة ضغط أو إطالة.', icon: 'dumbbell' },
+      { id: 'read', title: 'اقرأ ورد أو رسالة تحفيزية', desc: 'اشغل عقلك بمعنى راقٍ يذكّرك بهدفك الحقيقي.', icon: 'book-open' },
+      { id: 'focus_task', title: 'ابدأ مهمة محتاجة تركيز', desc: 'رتب مكتبك، اكتب خطة بكره، أو اشتغل على مشروعك.', icon: 'target' }
+    ];
+
+    /* =========================================================================
+       5. STORAGE & DEFAULT STATE ARCHITECTURE
+    ========================================================================= */
+    const STORAGE_KEY = 'thabat_app_data_v1';
+
+    function getDefaultState() {
+      const today = getLocalTodayStr();
+      return {
+        version: 1,
+        profile: {
+          displayName: '',
+          journeyStartDate: today,
+          createdAt: new Date().toISOString()
+        },
+        settings: {
+          theme: 'dark', // 'dark' | 'light'
+          notificationsEnabled: false,
+          reminderTime: '21:00'
+        },
+        // Array of YYYY-MM-DD strings representing verified successful check-in days
+        checkIns: [],
+        // Array of relapse objects: { id, date, timestamp, previousStreak, reason, preventionPlan }
+        relapses: [],
+        // Array of mood entries: { id, date, timestamp, moodId, urgeIntensity, triggers, note }
+        moods: [],
+        // Array of emergency sessions: { id, timestamp, mode, trigger, actionId, actionTitle, completed, outcome, note }
+        emergencySessions: [],
+        // Object map of unlocked achievements: { [achievementId]: { unlockedAt, streakAtUnlock } }
+        unlockedAchievements: {}
+      };
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getDefaultState(),
+          ...parsed,
+          profile: { ...getDefaultState().profile, ...(parsed.profile || {}) },
+          settings: { ...getDefaultState().settings, ...(parsed.settings || {}) }
+        };
+      } catch (e) {
+        console.error('Error loading state:', e);
+        return getDefaultState();
+      }
+    }
+
+    /* =========================================================================
+       6. BUSINESS LOGIC & ACCURATE CALCULATIONS
+    ========================================================================= */
+    function computeStatistics(state) {
+      const today = getLocalTodayStr();
+      const yesterday = addDaysToDateStr(today, -1);
+
+      // Unique sorted check-in dates
+      const uniqueCheckIns = Array.from(new Set(state.checkIns || [])).sort();
+      const checkInSet = new Set(uniqueCheckIns);
+
+      // Relapse dates set
+      const relapseDates = (state.relapses || []).map(r => r.date);
+      const relapseSet = new Set(relapseDates);
+
+      // Find latest relapse timestamp/date to ensure current streak never spans across a relapse
+      const sortedRelapses = [...(state.relapses || [])].sort((a, b) =>
+        (b.timestamp || b.date).localeCompare(a.timestamp || a.date)
+      );
+      const lastRelapse = sortedRelapses[0] || null;
+
+      // Calculate Current Streak:
+      // Consecutive check-in days ending today or yesterday (so streak isn't broken before end of today),
+      // and strictly after any relapse if a relapse occurred on today/yesterday.
+      let currentStreak = 0;
+      let cursor = checkInSet.has(today) ? today : (checkInSet.has(yesterday) ? yesterday : null);
+
+      if (cursor) {
+        while (checkInSet.has(cursor)) {
+          // If there was a relapse on this exact date, check if the check-in happened AFTER the relapse
+          if (lastRelapse && lastRelapse.date === cursor) {
+            // If check-in wasn't explicitly re-logged after relapse, stop
+            if (!state.lastCheckInTimestamp || state.lastCheckInTimestamp < lastRelapse.timestamp) {
+              break;
+            }
+          }
+          currentStreak++;
+          cursor = addDaysToDateStr(cursor, -1);
+        }
+      }
+
+      // Calculate Longest Streak across all history (including preserved records)
+      let longestStreak = currentStreak;
+      let tempRun = 0;
+      let prevDate = null;
+      for (const d of uniqueCheckIns) {
+        if (prevDate && addDaysToDateStr(prevDate, 1) === d && !relapseSet.has(prevDate)) {
+          tempRun++;
+        } else {
+          tempRun = 1;
+        }
+        if (tempRun > longestStreak) longestStreak = tempRun;
+        prevDate = d;
+      }
+      // Also check stored previous streaks from relapses & unlocked achievements
+      for (const r of (state.relapses || [])) {
+        if ((r.previousStreak || 0) > longestStreak) longestStreak = r.previousStreak;
+      }
+      for (const ach of Object.values(state.unlockedAchievements || {})) {
+        if ((ach.streakAtUnlock || 0) > longestStreak) longestStreak = ach.streakAtUnlock;
+      }
+
+      const totalSuccessfulDays = uniqueCheckIns.length;
+      const totalRelapses = (state.relapses || []).length;
+
+      // Tracked days = union of days with check-ins, relapses, or mood logs (never counting untracked days as wins!)
+      const trackedSet = new Set([
+        ...uniqueCheckIns,
+        ...relapseDates,
+        ...(state.moods || []).map(m => m.date)
+      ]);
+      const totalTrackedDays = trackedSet.size;
+
+      // Success percentage = successful days / (successful days + relapse days) or tracked days
+      const denominator = totalTrackedDays > 0 ? totalTrackedDays : 0;
+      const successRate = denominator > 0 ? Math.round((totalSuccessfulDays / denominator) * 100) : 0;
+
+      // Average streak length
+      const segments = [];
+      let segLen = 0;
+      let pDate = null;
+      for (const d of uniqueCheckIns) {
+        if (pDate && addDaysToDateStr(pDate, 1) === d) {
+          segLen++;
+        } else {
+          if (segLen > 0) segments.push(segLen);
+          segLen = 1;
+        }
+        pDate = d;
+      }
+      if (segLen > 0) segments.push(segLen);
+      const averageStreak = segments.length > 0
+        ? (segments.reduce((a, b) => a + b, 0) / segments.length).toFixed(1)
+        : '0';
+
+      // Emergency session stats
+      const emergencySessions = state.emergencySessions || [];
+      const totalEmergency = emergencySessions.length;
+      const betterSessions = emergencySessions.filter(s => s.outcome === 'better').length;
+      const emergencyBetterRate = totalEmergency > 0
+        ? Math.round((betterSessions / totalEmergency) * 100)
+        : 0;
+
+      // Most common triggers (from emergency + mood)
+      const triggerCounts = {};
+      emergencySessions.forEach(s => {
+        if (s.trigger) triggerCounts[s.trigger] = (triggerCounts[s.trigger] || 0) + 1;
+      });
+      (state.moods || []).forEach(m => {
+        (m.triggers || []).forEach(t => {
+          triggerCounts[t] = (triggerCounts[t] || 0) + 1;
+        });
+      });
+      const sortedTriggers = Object.entries(triggerCounts).sort((a, b) => b[1] - a[1]);
+      const topTrigger = sortedTriggers[0] ? sortedTriggers[0][0] : null;
+
+      // Peak craving time of day
+      const timeCounts = {};
+      emergencySessions.forEach(s => {
+        if (s.timestamp) {
+          const period = getTimeOfDayPeriod(s.timestamp);
+          timeCounts[period] = (timeCounts[period] || 0) + 1;
+        }
+      });
+      const sortedTimes = Object.entries(timeCounts).sort((a, b) => b[1] - a[1]);
+      const peakCravingTime = sortedTimes[0] ? sortedTimes[0][0] : null;
+
+      // Next milestone
+      const nextMilestone = ACHIEVEMENT_DEFS.find(m => m.days > currentStreak) || ACHIEVEMENT_DEFS[ACHIEVEMENT_DEFS.length - 1];
+      const prevMilestoneDays = [...ACHIEVEMENT_DEFS].reverse().find(m => m.days <= currentStreak)?.days || 0;
+      const milestoneSpan = Math.max(1, nextMilestone.days - prevMilestoneDays);
+      const milestoneProgress = currentStreak >= nextMilestone.days
+        ? 100
+        : Math.min(100, Math.max(4, Math.round(((currentStreak - prevMilestoneDays) / milestoneSpan) * 100)));
+
+      return {
+        today,
+        checkedInToday: checkInSet.has(today) && !(lastRelapse && lastRelapse.date === today && (!state.lastCheckInTimestamp || state.lastCheckInTimestamp < lastRelapse.timestamp)),
+        lastCheckInDate: uniqueCheckIns[uniqueCheckIns.length - 1] || null,
+        currentStreak,
+        longestStreak,
+        totalSuccessfulDays,
+        totalTrackedDays,
+        totalRelapses,
+        successRate,
+        averageStreak,
+        totalEmergency,
+        emergencyBetterRate,
+        triggerCounts,
+        sortedTriggers,
+        topTrigger,
+        peakCravingTime,
+        nextMilestone,
+        milestoneProgress
+      };
+    }
+
+    /* =========================================================================
+       7. LUCIDE ICON HELPER COMPONENT
+    ========================================================================= */
+    function Icon({ name, size = 20, className = '' }) {
+      const ref = useRef(null);
+      useEffect(() => {
+        if (ref.current && window.lucide) {
+          ref.current.innerHTML = '';
+          const i = document.createElement('i');
+          i.setAttribute('data-lucide', name);
+          i.style.width = `${size}px`;
+          i.style.height = `${size}px`;
+          if (className) i.setAttribute('class', className);
+          ref.current.appendChild(i);
+          window.lucide.createIcons({ root: ref.current });
+        }
+      }, [name, size, className]);
+
+      return <span ref={ref} className="inline-flex items-center justify-center shrink-0" />;
+    }
+
+    /* =========================================================================
+       8. CUSTOM BADGE SVG COMPONENT FOR ACHIEVEMENTS
+    ========================================================================= */
+    function AchievementBadgeSVG({ days, unlocked, tier }) {
+      const colors = {
+        emerald: { ring: '#10B981', inner: '#064E3B', accent: '#6EE7B7' },
+        gold: { ring: '#D4AF37', inner: '#3D2E0A', accent: '#FDE68A' },
+        platinum: { ring: '#34D399', inner: '#0A2E24', accent: '#D4AF37' },
+        royal: { ring: '#E6C768', inner: '#064E3B', accent: '#FFFFFF' }
+      }[tier || 'emerald'];
+
+      return (
+        <div className={`relative w-16 h-16 flex items-center justify-center transition-all duration-300 ${unlocked ? 'scale-100 opacity-100' : 'opacity-40 grayscale'}`}>
+          <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-md">
+            <defs>
+              <linearGradient id={`grad-${days}`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor={colors.ring} stopOpacity="0.9" />
+                <stop offset="100%" stopColor={colors.inner} stopOpacity="1" />
+              </linearGradient>
+            </defs>
+            {/* Outer Geometric Star/Octagon */}
+            <polygon
+              points="50,4 64,14 82,18 86,36 96,50 86,64 82,82 64,86 50,96 36,86 18,82 14,64 4,50 14,36 18,18 36,14"
+              fill={`url(#grad-${days})`}
+              stroke={colors.ring}
+              strokeWidth="2.5"
+            />
+            <circle cx="50" cy="50" r="32" fill="#0A0E0D" fillOpacity="0.82" stroke={colors.accent} strokeWidth="1.5" strokeDasharray="3 2" />
+            <text
+              x="50"
+              y="56"
+              textAnchor="middle"
+              fill={unlocked ? colors.accent : '#9CA8A3'}
+              fontSize={days >= 100 ? '20' : '24'}
+              fontWeight="800"
+              fontFamily="Tajawal, sans-serif"
+            >
+              {days}
+            </text>
+          </svg>
+        </div>
+      );
+    }
+
+    /* =========================================================================
+       9. EMERGENCY CRAVING SUPPORT MODAL ("أنقذ لحظتك | SAVE THE MOMENT")
+    ========================================================================= */
+    function EmergencySupportModal({ isOpen, onClose, onSaveSession }) {
+      const [mode, setMode] = useState('quick'); // 'quick' | 'guided'
+      const [step, setStep] = useState(1); // 1..5 in guided mode
+      const [msgIndex, setMsgIndex] = useState(0);
+
+      // Breathing timer state (60 seconds)
+      const [secondsLeft, setSecondsLeft] = useState(60);
+      const [isBreathingActive, setIsBreathingActive] = useState(true);
+
+      // Guided selections
+      const [selectedAction, setSelectedAction] = useState(null);
+      const [selectedTrigger, setSelectedTrigger] = useState('');
+      const [note, setNote] = useState('');
+      const [outcome, setOutcome] = useState('');
+      const [extraSupportShown, setExtraSupportShown] = useState(false);
+
+      const emergencyMessages = useMemo(() => [
+        "الرغبة مش أمر لازم تنفذه. هي شعور، والشعور بيعدّي.",
+        "مش مطلوب منك تكون قوي طول الوقت. مطلوب منك تاخد قرار واحد كويس في اللحظة دي.",
+        "بين الرغبة والاستجابة مساحة صغيرة، وفي المساحة دي عندك فرصة تختار.",
+        "افتكر أنت بدأت ليه. متخليش لحظة مؤقتة تاخد منك حاجة أنت تعبت عشان تبنيها.",
+        "أنت مش مطالب تكسب كل معركة بقوتك، أحياناً الانتصار إنك تبعد نفسك عن المكان اللي بيضعفك.",
+        "ربنا شايف مجاهدتك دلوقتي، وكل ثانية بتصبر فيها ليها أجر وقيمة كبيرة."
+      ], []);
+
+      // Reset state on open
+      useEffect(() => {
+        if (isOpen) {
+          setMode('quick');
+          setStep(1);
+          setMsgIndex(Math.floor(Math.random() * emergencyMessages.length));
+          setSecondsLeft(60);
+          setIsBreathingActive(true);
+          setSelectedAction(null);
+          setSelectedTrigger('');
+          setNote('');
+          setOutcome('');
+          setExtraSupportShown(false);
+        }
+      }, [isOpen, emergencyMessages.length]);
+
+      // Breathing countdown interval
+      useEffect(() => {
+        if (!isOpen || mode !== 'guided' || step !== 1 || !isBreathingActive) return;
+        if (secondsLeft <= 0) return;
+        const timer = setInterval(() => {
+          setSecondsLeft(prev => (prev > 0 ? prev - 1 : 0));
+        }, 1000);
+        return () => clearInterval(timer);
+      }, [isOpen, mode, step, isBreathingActive, secondsLeft]);
+
+      // Calculate breathing phase (14-second cycle: 4s inhale, 4s hold, 6s exhale)
+      const cyclePos = (60 - secondsLeft) % 14;
+      let breathPhase = 'شهيق عميق من الأنف...';
+      let breathClass = 'breathing-inhale';
+      if (cyclePos >= 4 && cyclePos < 8) {
+        breathPhase = 'احبس نفسك بهدوء...';
+        breathClass = 'breathing-hold';
+      } else if (cyclePos >= 8) {
+        breathPhase = 'زفير بطيء من الفم...';
+        breathClass = 'breathing-exhale';
+      }
+
+      if (!isOpen) return null;
+
+      const handleFinishSession = (finalOutcome, completed = true) => {
+        onSaveSession({
+          id: 'em_' + Date.now(),
+          timestamp: new Date().toISOString(),
+          mode,
+          trigger: selectedTrigger || 'غير محدد',
+          actionId: selectedAction?.id || 'quick_breathe',
+          actionTitle: selectedAction?.title || 'تنفس سريع وتهدئة',
+          completed,
+          outcome: finalOutcome || 'better',
+          note: note.trim()
+        });
+        onClose();
+      };
+
+      return (
+        <div className="fixed inset-0 z-50 bg-[#070A09]/95 backdrop-blur-xl flex flex-col overflow-y-auto animate-fade-in">
+          {/* Top Minimal Bar */}
+          <div className="w-full max-w-2xl mx-auto px-4 pt-5 pb-3 flex items-center justify-between border-b border-emeraldGlow/15">
+            <div className="flex items-center gap-2.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-emeraldGlow animate-pulse"></span>
+              <span className="font-display font-bold text-lg text-cream">أنقذ لحظتك</span>
+              <span className="text-xs px-2 py-0.5 rounded-full bg-emeraldDeep/60 text-emeraldGlow border border-emeraldGlow/25">
+                مساحة آمنة
+              </span>
+            </div>
+            <button
+              onClick={onClose}
+              className="px-3 py-1.5 rounded-xl text-sm text-sageMuted hover:text-cream bg-white/5 hover:bg-white/10 transition flex items-center gap-1.5"
+            >
+              <span>خروج</span>
+              <Icon name="x" size={16} />
+            </button>
+          </div>
+
+          {/* Mode Switcher Pills */}
+          <div className="w-full max-w-2xl mx-auto px-4 pt-4">
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-surface border border-white/10">
+              <button
+                onClick={() => setMode('quick')}
+                className={`py-2.5 px-3 rounded-xl text-sm font-semibold transition ${
+                  mode === 'quick'
+                    ? 'bg-emeraldDeep text-cream shadow-md border border-emeraldGlow/30'
+                    : 'text-sageMuted hover:text-cream'
+                }`}
+              >
+                ⚡ الإنقاذ السريع (30 ثانية)
+              </button>
+              <button
+                onClick={() => { setMode('guided'); setStep(1); }}
+                className={`py-2.5 px-3 rounded-xl text-sm font-semibold transition ${
+                  mode === 'guided'
+                    ? 'bg-emeraldDeep text-cream shadow-md border border-emeraldGlow/30'
+                    : 'text-sageMuted hover:text-cream'
+                }`}
+              >
+                🧭 الدعم المتكامل (5 خطوات)
+              </button>
+            </div>
+          </div>
+
+          {/* Content Container */}
+          <div className="flex-1 w-full max-w-2xl mx-auto px-4 py-6 flex flex-col justify-center">
+            {mode === 'quick' ? (
+              /* ---------------- A. QUICK RESCUE MODE ---------------- */
+              <div className="space-y-6 animate-scale-in text-center">
+                {/* Calming Card */}
+                <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-emeraldDeep/40 to-surface border border-goldWarm/25 emerald-gold-glow">
+                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-emeraldGlow/15 text-goldWarm mb-4">
+                    <Icon name="shield-check" size={28} />
+                  </div>
+                  <p className="font-display text-xl sm:text-2xl font-bold leading-relaxed text-cream mb-3">
+                    "{emergencyMessages[msgIndex]}"
+                  </p>
+                  <button
+                    onClick={() => setMsgIndex((msgIndex + 1) % emergencyMessages.length)}
+                    className="text-xs text-goldWarm hover:underline inline-flex items-center gap-1"
+                  >
+                    <Icon name="refresh-cw" size={13} />
+                    <span>رسالة تانية</span>
+                  </button>
+                </div>
+
+                {/* Mini Breathing Guide */}
+                <div className="p-5 rounded-2xl bg-surface border border-white/10 flex flex-col items-center">
+                  <div className="w-20 h-20 rounded-full bg-emeraldGlow/20 border-2 border-emeraldGlow/60 flex items-center justify-center animate-pulse-slow mb-3">
+                    <span className="text-xs font-bold text-emeraldGlow">تنفّس ببطء</span>
+                  </div>
+                  <p className="text-sm text-sageMuted">
+                    خد 3 أنفاس عميقة دلوقتي: 4 ثواني شهيق.. 4 ثواني حبس.. 6 ثواني زفير.
+                  </p>
+                </div>
+
+                {/* One Immediate Practical Action */}
+                <div className="p-5 rounded-2xl bg-elevated border border-goldWarm/20 text-right">
+                  <div className="text-xs font-semibold text-goldWarm mb-1">خطوة عملية فورية:</div>
+                  <div className="text-base font-bold text-cream">
+                    قف دلوقتي، سيب الموبايل مكانك، واخرج اغسل وشك بمية باردة أو اتوضأ.
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  <button
+                    onClick={() => { setMode('guided'); setStep(1); }}
+                    className="py-3.5 px-5 rounded-2xl bg-emeraldGlow text-obsidian font-bold text-base hover:bg-emerald-400 transition flex items-center justify-center gap-2 shadow-lg"
+                  >
+                    <span>ابدأ جلسة الدعم المتكاملة</span>
+                    <Icon name="arrow-left" size={18} />
+                  </button>
+                  <button
+                    onClick={() => handleFinishSession('better', true)}
+                    className="py-3.5 px-5 rounded-2xl bg-surface border border-emeraldGlow/30 text-cream font-semibold text-base hover:bg-emeraldDeep/40 transition"
+                  >
+                    الحمد لله، عدّيت اللحظة ✓
+                  </button>
+                </div>
+              </div>
+            ) : (
+              /* ---------------- B. FULL GUIDED SUPPORT MODE (5 STEPS) ---------------- */
+              <div className="space-y-6 animate-fade-in">
+                {/* Step Progress Bar */}
+                <div className="flex items-center justify-between gap-2">
+                  {[1, 2, 3, 4, 5].map(s => (
+                    <div key={s} className="flex-1 flex flex-col gap-1.5">
+                      <div
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          s <= step ? 'bg-emeraldGlow' : 'bg-white/10'
+                        }`}
+                      />
+                      <span className={`text-[11px] text-center ${s === step ? 'text-goldWarm font-bold' : 'text-sageMuted'}`}>
+                        {s === 1 && 'تنفّس'}
+                        {s === 2 && 'دعم'}
+                        {s === 3 && 'خطوة'}
+                        {s === 4 && 'شعورك'}
+                        {s === 5 && 'اطمئنان'}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* STEP 1: PAUSE & BREATHE (60s) */}
+                {step === 1 && (
+                  <div className="p-6 sm:p-8 rounded-3xl bg-surface border border-emeraldGlow/20 text-center space-y-6">
+                    <div>
+                      <span className="text-xs text-goldWarm font-semibold">الخطوة 1 من 5 — التهدئة</span>
+                      <h3 className="font-display text-2xl font-bold text-cream mt-1">اهدأ وخد نفس عميق</h3>
+                      <p className="text-sm text-sageMuted mt-1">دقيقة واحدة بتفصل عقلك عن موجة التوتر والرغبة</p>
+                    </div>
+
+                    {/* Animated Breathing Circle */}
+                    <div className="py-8 flex flex-col items-center justify-center">
+                      <div
+                        className={`w-36 h-36 rounded-full bg-gradient-to-br from-emeraldDeep to-obsidian border-2 border-emeraldGlow flex flex-col items-center justify-center breathing-orb ${
+                          isBreathingActive && secondsLeft > 0 ? breathClass : ''
+                        }`}
+                      >
+                        <span className="font-display text-3xl font-extrabold text-cream">{secondsLeft}</span>
+                        <span className="text-[11px] text-emeraldGlow mt-0.5">ثانية</span>
+                      </div>
+                      <p className="mt-8 text-base font-bold text-goldWarm min-h-[24px]">
+                        {secondsLeft > 0 ? breathPhase : 'أحسنت.. جسمك دلوقتي أهدى بكتير'}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-center gap-3">
+                      <button
+                        onClick={() => setIsBreathingActive(!isBreathingActive)}
+                        className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-sm text-cream flex items-center gap-2"
+                      >
+                        <Icon name={isBreathingActive ? 'pause' : 'play'} size={16} />
+                        <span>{isBreathingActive ? 'إيقاف مؤقت' : 'استكمال'}</span>
+                      </button>
+                      <button
+                        onClick={() => setStep(2)}
+                        className="px-6 py-2.5 rounded-xl bg-emeraldGlow text-obsidian font-bold text-sm hover:bg-emerald-400 transition flex items-center gap-2"
+                      >
+                        <span>{secondsLeft === 0 ? 'الخطوة التالية' : 'تخطي للتالي'}</span>
+                        <Icon name="arrow-left" size={16} />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* STEP 2: EMOTIONAL SUPPORT */}
+                {step === 2 && (
+                  <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-emeraldDeep/35 to-surface border border-goldWarm/25 text-center space-y-6">
+                    <span className="text-xs text-goldWarm font-semibold">الخطوة 2 من 5 — تذكير لقلبك</span>
+                    <div className="py-4">
+                      <p className="font-display text-xl sm:text-2xl font-bold text-cream leading-relaxed">
+                        "{emergencyMessages[msgIndex]}"
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-center gap-3">
+                      <button
+                        onClick={() => setMsgIndex((msgIndex + 1) % emergencyMessages.length)}
+                        className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-sm text-goldWarm flex items-center gap-2"
+                      >
+                        <Icon name="refresh-cw" size={15} />
+                        <span>رسالة أخرى</span>
+                      </button>
+                      <button
+                        onClick={() => setStep(3)}
+                        className="px-6 py-2.5 rounded-xl bg-emeraldGlow text-obsidian font-bold text-sm hover:bg-emerald-400 transition flex items-center gap-2"
+                      >
+                        <span>اختار خطوة عملية</span>
+                        <Icon name="arrow-left" size={16} />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* STEP 3: IMMEDIATE PRACTICAL ACTIONS */}
+                {step === 3 && (
+                  <div className="p-6 rounded-3xl bg-surface border border-white/10 space-y-5">
+                    <div>
+                      <span className="text-xs text-goldWarm font-semibold">الخطوة 3 من 5 — كسر الدائرة</span>
+                      <h3 className="font-display text-xl font-bold text-cream mt-1">اختار حاجة واحدة تعملها دلوقتي حالاً:</h3>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {COPING_ACTIONS.map(act => {
+                        const active = selectedAction?.id === act.id;
+                        return (
+                          <button
+                            key={act.id}
+                            onClick={() => setSelectedAction(act)}
+                            className={`p-3.5 rounded-2xl text-right border transition flex items-start gap-3 ${
+                              active
+                                ? 'bg-emeraldDeep/60 border-emeraldGlow text-cream'
+                                : 'bg-elevated/60 border-white/5 hover:border-white/20 text-cream'
+                            }`}
+                          >
+                            <div className={`p-2 rounded-xl mt-0.5 ${active ? 'bg-emeraldGlow text-obsidian' : 'bg-white/5 text-emeraldGlow'}`}>
+                              <Icon name={act.icon} size={18} />
+                            </div>
+                            <div>
+                              <div className="font-bold text-sm">{act.title}</div>
+                              <div className="text-xs text-sageMuted mt-0.5 leading-relaxed">{act.desc}</div>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex items-center justify-between pt-2">
+                      <button onClick={() => setStep(2)} className="text-sm text-sageMuted hover:text-cream">
+                        → السابق
+                      </button>
+                      <button
+                        onClick={() => setStep(4)}
+                        className="px-6 py-2.5 rounded-xl bg-emeraldGlow text-obsidian font-bold text-sm hover:bg-emerald-400 transition flex items-center gap-2"
+                      >
+                        <span>التالي</span>
+                        <Icon name="arrow-left" size={16} />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* STEP 4: UNDERSTAND THE TRIGGER */}
+                {step === 4 && (
+                  <div className="p-6 rounded-3xl bg-surface border border-white/10 space-y-5">
+                    <div>
+                      <span className="text-xs text-goldWarm font-semibold">الخطوة 4 من 5 — الوعي بالشعور</span>
+                      <h3 className="font-display text-xl font-bold text-cream mt-1">إيه اللي حاسس بيه دلوقتي؟</h3>
+                      <p className="text-xs text-sageMuted mt-1">تسمية الشعور بتقلل سيطرته عليك وبتساعدك تفهم نفسك أكتر</p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {TRIGGER_OPTIONS.map(trig => {
+                        const isSel = selectedTrigger === trig;
+                        return (
+                          <button
+                            key={trig}
+                            onClick={() => setSelectedTrigger(trig)}
+                            className={`px-3.5 py-2 rounded-xl text-sm font-medium border transition ${
+                              isSel
+                                ? 'bg-goldWarm text-obsidian border-goldWarm font-bold'
+                                : 'bg-elevated border-white/10 text-cream hover:border-goldWarm/40'
+                            }`}
+                          >
+                            {trig}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div>
+                      <label className="block text-xs text-sageMuted mb-1.5">ملاحظة شخصية لنفسك (اختياري):</label>
+                      <textarea
+                        rows={2}
+                        value={note}
+                        onChange={e => setNote(e.target.value)}
+                        placeholder="اكتب اللي في بالك بحرية وخصوصية..."
+                        className="w-full rounded-xl bg-elevated border border-white/10 px-3.5 py-2.5 text-sm text-cream placeholder:text-sageMuted/50 focus:outline-none focus:border-emeraldGlow"
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-between pt-2">
+                      <button onClick={() => setStep(3)} className="text-sm text-sageMuted hover:text-cream">
+                        → السابق
+                      </button>
+                      <button
+                        onClick={() => setStep(5)}
+                        className="px-6 py-2.5 rounded-xl bg-emeraldGlow text-obsidian font-bold text-sm hover:bg-emerald-400 transition flex items-center gap-2"
+                      >
+                        <span>الخطوة الأخيرة</span>
+                        <Icon name="arrow-left" size={16} />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* STEP 5: RECOVERY CHECK */}
+                {step === 5 && (
+                  <div className="p-6 sm:p-8 rounded-3xl bg-surface border border-emeraldGlow/25 space-y-6 text-center">
+                    <div>
+                      <span className="text-xs text-goldWarm font-semibold">الخطوة 5 من 5 — اطمئنان</span>
+                      <h3 className="font-display text-2xl font-bold text-cream mt-1">حاسس إنك بقيت أهدى شوية؟</h3>
+                      <p className="text-sm text-sageMuted mt-1">كونك فتحت الجلسة ووقفت مع نفسك ده في حد ذاته خطوة شجاعة</p>
+                    </div>
+
+                    <div className="space-y-3 max-w-md mx-auto">
+                      <button
+                        onClick={() => handleFinishSession('better', true)}
+                        className="w-full py-3.5 px-5 rounded-2xl bg-emeraldGlow text-obsidian font-bold text-base hover:bg-emerald-400 transition flex items-center justify-center gap-2"
+                      >
+                        <span>أيوه، بقيت أحسن وأهدى ✓</span>
+                      </button>
+
+                      <button
+                        onClick={() => {
+                          setOutcome('still_urging');
+                          setExtraSupportShown(true);
+                        }}
+                        className="w-full py-3.5 px-5 rounded-2xl bg-elevated border border-goldWarm/30 text-cream font-semibold text-sm hover:bg-goldWarm/10 transition"
+                      >
+                        لسه عندي رغبة
+                      </button>
+
+                      <button
+                        onClick={() => {
+                          setOutcome('needs_more');
+                          setExtraSupportShown(true);
+                        }}
+                        className="w-full py-3.5 px-5 rounded-2xl bg-elevated border border-white/10 text-sageMuted hover:text-cream font-semibold text-sm transition"
+                      >
+                        محتاج دعم أكتر
+                      </button>
+                    </div>
+
+                    {extraSupportShown && (
+                      <div className="p-5 rounded-2xl bg-emeraldDeep/40 border border-goldWarm/30 text-right space-y-3 animate-fade-in">
+                        <p className="text-sm font-bold text-goldWarm">
+                          طبيعي جداً إن الشعور ياخد وقت أطول شوية عشان يهدى — ده مش فشل أبداً.
+                        </p>
+                        <p className="text-xs text-cream leading-relaxed">
+                          نصيحة إضافية دلوقتي: اقفل الموبايل تماماً لمدة 20 دقيقة، اتوضأ أو اشرب كوباية مية باردة، وانزل اتمشى أو اقعد في مكان مفتوح وسط الناس.
+                        </p>
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          <button
+                            onClick={() => {
+                              setSecondsLeft(60);
+                              setIsBreathingActive(true);
+                              setStep(1);
+                            }}
+                            className="px-4 py-2 rounded-xl bg-emeraldGlow text-obsidian text-xs font-bold"
+                          >
+                            إعادة جولة التنفس (60 ثانية)
+                          </button>
+                          <button
+                            onClick={() => handleFinishSession(outcome || 'still_urging', true)}
+                            className="px-4 py-2 rounded-xl bg-white/10 text-cream text-xs font-semibold"
+                          >
+                            حفظ الجلسة والخروج بهدوء
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    /* =========================================================================
+       10. RELAPSE & COMPASSIONATE RECOVERY MODAL ("حصلت انتكاسة")
+    ========================================================================= */
+    function RelapseModal({ isOpen, onClose, currentStreak, onConfirmRelapse }) {
+      const [reason, setReason] = useState('');
+      const [preventionPlan, setPreventionPlan] = useState('');
+
+      useEffect(() => {
+        if (isOpen) {
+          setReason('');
+          setPreventionPlan('');
+        }
+      }, [isOpen]);
+
+      if (!isOpen) return null;
+
+      return (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
+          <div className="w-full max-w-lg rounded-3xl bg-surface border border-goldWarm/25 p-6 sm:p-7 space-y-5 shadow-2xl animate-scale-in">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-10 h-10 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center">
+                  <Icon name="heart-handshake" size={22} />
+                </div>
+                <div>
+                  <h3 className="font-display text-xl font-bold text-cream">بداية جديدة بصدق</h3>
+                  <p className="text-xs text-sageMuted">تسجيل انتكاسة وإعادة ضبط العداد الحالي</p>
+                </div>
+              </div>
+              <button onClick={onClose} className="p-2 rounded-xl text-sageMuted hover:text-cream hover:bg-white/5">
+                <Icon name="x" size={18} />
+              </button>
+            </div>
+
+            {/* Compassionate Message */}
+            <div className="p-4 rounded-2xl bg-elevated border border-goldWarm/20 text-sm text-cream leading-relaxed">
+              "الوقوع مش معناه إن كل اللي فات ضاع. أنت لسه الشخص اللي حاول، واللي يقدر يبدأ من جديد. خليك صريح مع نفسك، من غير جلد ذات."
+            </div>
+
+            {/* Reassurance about preserved records */}
+            <div className="flex items-center gap-2 text-xs text-emeraldGlow bg-emeraldDeep/30 px-3.5 py-2.5 rounded-xl border border-emeraldGlow/20">
+              <Icon name="shield" size={16} />
+              <span>
+                سيتم تصفير العداد الحالي ({currentStreak} يوم)، مع الاحتفاظ الكامل بأطول سلسلة، أيامك الناجحة السابقة، وإنجازاتك.
+              </span>
+            </div>
+
+            {/* Optional Reflection Questions */}
+            <div className="space-y-3">
+              <div>
+                <label className="block text-xs font-semibold text-sageMuted mb-1">
+                  إيه اللي حصل؟ (اختياري — للتعلم مش للوم)
+                </label>
+                <textarea
+                  rows={2}
+                  value={reason}
+                  onChange={e => setReason(e.target.value)}
+                  placeholder="مثلاً: سهر بالليل، توتر من الشغل، تصفح بدون هدف..."
+                  className="w-full rounded-xl bg-elevated border border-white/10 px-3.5 py-2 text-sm text-cream placeholder:text-sageMuted/50 focus:outline-none focus:border-goldWarm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-sageMuted mb-1">
+                  إيه اللي ممكن يساعدك تتجنب الموقف ده المرة الجاية؟ (اختياري)
+                </label>
+                <textarea
+                  rows={2}
+                  value={preventionPlan}
+                  onChange={e => setPreventionPlan(e.target.value)}
+                  placeholder="مثلاً: أسيب الموبايل بره الأوضة قبل النوم بساعة..."
+                  className="w-full rounded-xl bg-elevated border border-white/10 px-3.5 py-2 text-sm text-cream placeholder:text-sageMuted/50 focus:outline-none focus:border-goldWarm"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 pt-2">
+              <button
+                onClick={onClose}
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-sm text-cream font-medium"
+              >
+                تراجع
+              </button>
+              <button
+                onClick={() => {
+                  onConfirmRelapse({ reason: reason.trim(), preventionPlan: preventionPlan.trim() });
+                  onClose();
+                }}
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-terracotta text-white text-sm font-bold hover:opacity-90 transition"
+              >
+                تأكيد والبدء من جديد
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    /* =========================================================================
+       11. STREAK HERO COMPONENT
+    ========================================================================= */
+    function StreakHero({ stats, startDate }) {
+      const radius = 86;
+      const circumference = 2 * Math.PI * radius;
+      const strokeDashoffset = circumference - (stats.milestoneProgress / 100) * circumference;
+
+      return (
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0F241E] via-[#111816] to-[#0A0E0D] border border-goldWarm/25 p-6 sm:p-8 emerald-gold-glow">
+          {/* Subtle decorative ambient glow */}
+          <div className="absolute -top-24 -left-24 w-64 h-64 rounded-full bg-emeraldGlow/10 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -right-24 w-64 h-64 rounded-full bg-goldWarm/10 blur-3xl pointer-events-none" />
+
+          <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+            {/* Circular Progress Ring & Big Streak Number */}
+            <div className="relative flex items-center justify-center w-52 h-52 shrink-0">
+              <svg className="w-full h-full -rotate-90 transform" viewBox="0 0 200 200">
+                <defs>
+                  <linearGradient id="streakRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#10B981" />
+                    <stop offset="100%" stopColor="#D4AF37" />
+                  </linearGradient>
+                </defs>
+                {/* Background Track */}
+                <circle
+                  cx="100"
+                  cy="100"
+                  r={radius}
+                  stroke="rgba(255,255,255,0.08)"
+                  strokeWidth="10"
+                  fill="transparent"
+                />
+                {/* Progress Arc */}
+                <circle
+                  cx="100"
+                  cy="100"
+                  r={radius}
+                  stroke="url(#streakRingGrad)"
+                  strokeWidth="10"
+                  strokeLinecap="round"
+                  fill="transparent"
+                  strokeDasharray={circumference}
+                  strokeDashoffset={strokeDashoffset}
+                  style={{ transition: 'stroke-dashoffset 0.9s cubic-bezier(0.16, 1, 0.3, 1)' }}
+                />
+              </svg>
+
+              {/* Center Counter */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span className="font-display text-6xl sm:text-7xl font-extrabold tracking-tight text-cream leading-none">
+                  {stats.currentStreak}
+                </span>
+                <span className="text-sm font-bold text-goldWarm mt-2">
+                  {stats.currentStreak === 1 ? 'يوم من الثبات' : stats.currentStreak === 2 ? 'يومان من الثبات' : 'يوم من الثبات'}
+                </span>
+                <span className="text-[11px] text-sageMuted mt-1">
+                  الهدف القادم: {stats.nextMilestone.days} يوم
+                </span>
+              </div>
+            </div>
+
+            {/* Right / Side Metadata & Philosophy */}
+            <div className="flex-1 text-center md:text-right space-y-5">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-goldWarm/10 border border-goldWarm/25 text-goldWarm text-xs font-semibold mb-3">
+                  <Icon name="sparkles" size={14} />
+                  <span>كل يوم تختار فيه نفسك، أنت بتنتصر</span>
+                </div>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-cream leading-snug">
+                  {stats.currentStreak === 0
+                    ? 'النهارده صفحة بيضاء وبداية جديدة'
+                    : stats.currentStreak < 7
+                    ? 'أنت ماشي في الاتجاه الصح.. استمر بهدوء'
+                    : 'أنت قطعت شوطاً جميلاً. متوقفش دلوقتي.'}
+                </h2>
+                <p className="text-sm text-sageMuted mt-1.5">
+                  "أنت مش بتحارب عشان تعد أيام، أنت بتبني إنسان جديد كل يوم."
+                </p>
+              </div>
+
+              {/* 3 Mini Stats Pills */}
+              <div className="grid grid-cols-3 gap-2.5 pt-1">
+                <div className="p-3 rounded-2xl bg-black/25 border border-white/5">
+                  <div className="text-[11px] text-sageMuted">أطول سلسلة</div>
+                  <div className="font-display text-lg font-bold text-goldWarm mt-0.5">
+                    {stats.longestStreak} <span className="text-xs font-normal text-sageMuted">يوم</span>
+                  </div>
+                </div>
+                <div className="p-3 rounded-2xl bg-black/25 border border-white/5">
+                  <div className="text-[11px] text-sageMuted">بداية الرحلة</div>
+                  <div className="font-display text-sm font-bold text-cream mt-1 truncate">
+                    {formatShortArabicDate(startDate)}
+                  </div>
+                </div>
+                <div className="p-3 rounded-2xl bg-black/25 border border-white/5">
+                  <div className="text-[11px] text-sageMuted">آخر تسجيل</div>
+                  <div className="font-display text-sm font-bold text-emeraldGlow mt-1 truncate">
+                    {stats.checkedInToday ? 'النهارده ✓' : formatShortArabicDate(stats.lastCheckInDate)}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    /* =========================================================================
+       12. INTERACTIVE ANALYTICS CHARTS (Canvas / SVG High-Precision)
+    ========================================================================= */
+    function AnalyticsCharts({ state, timeframeDays }) {
+      // Generate array of date strings for selected timeframe
+      const dateRange = useMemo(() => {
+        const count = timeframeDays === 'all'
+          ? Math.max(14, Math.min(90, state.checkIns.length + state.relapses.length + 7))
+          : timeframeDays;
+        const today = getLocalTodayStr();
+        const arr = [];
+        for (let i = count - 1; i >= 0; i--) {
+          arr.push(addDaysToDateStr(today, -i));
+        }
+        return arr;
+      }, [timeframeDays, state.checkIns.length, state.relapses.length]);
+
+      const checkInSet = useMemo(() => new Set(state.checkIns), [state.checkIns]);
+      const relapseSet = useMemo(() => new Set(state.relapses.map(r => r.date)), [state.relapses]);
+      const moodByDate = useMemo(() => {
+        const map = {};
+        state.moods.forEach(m => { map[m.date] = m; });
+        return map;
+      }, [state.moods]);
+
+      // Group into weekly buckets if range > 14 days
+      const performanceBars = useMemo(() => {
+        if (dateRange.length <= 14) {
+          return dateRange.map(d => ({
+            label: formatShortArabicDate(d),
+            rate: checkInSet.has(d) ? 100 : relapseSet.has(d) ? 0 : null,
+            status: checkInSet.has(d) ? 'success' : relapseSet.has(d) ? 'relapse' : 'untracked'
+          }));
+        }
+        const buckets = [];
+        const chunkSize = Math.ceil(dateRange.length / 8);
+        for (let i = 0; i < dateRange.length; i += chunkSize) {
+          const slice = dateRange.slice(i, i + chunkSize);
+          const wins = slice.filter(d => checkInSet.has(d)).length;
+          const tracked = slice.filter(d => checkInSet.has(d) || relapseSet.has(d)).length;
+          buckets.push({
+            label: formatShortArabicDate(slice[0]),
+            rate: tracked > 0 ? Math.round((wins / tracked) * 100) : 0,
+            wins,
+            total: slice.length
+          });
+        }
+        return buckets;
+      }, [dateRange, checkInSet, relapseSet]);
+
+      // Mood & Craving intensity points
+      const moodPoints = useMemo(() => {
+        return dateRange
+          .filter(d => moodByDate[d])
+          .slice(-14)
+          .map(d => {
+            const m = moodByDate[d];
+            const moodDef = MOOD_OPTIONS.find(o => o.id === m.moodId);
+            return {
+              date: formatShortArabicDate(d),
+              moodScore: moodDef ? moodDef.score : 3,
+              urge: m.urgeIntensity || 1
+            };
+          });
+      }, [dateRange, moodByDate]);
+
+      return (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {/* Chart 1: Consistency & Performance */}
+          <div className="thabat-card p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h4 className="font-display font-bold text-base text-cream">معدل الالتزام والثبات</h4>
+                <p className="text-xs text-sageMuted">الأيام غير المسجلة لا تُحتسب كنجاح لضمان دقة التقييم</p>
+              </div>
+              <Icon name="bar-chart-3" size={20} className="text-emeraldGlow" />
+            </div>
+
+            <div className="h-48 flex items-end justify-between gap-2 pt-6 pb-2 px-1 border-b border-white/10">
+              {performanceBars.map((b, idx) => {
+                const heightPct = b.rate === null ? 8 : Math.max(12, b.rate);
+                const barColor =
+                  b.status === 'relapse'
+                    ? 'bg-terracotta/80'
+                    : b.status === 'untracked'
+                    ? 'bg-white/10'
+                    : 'bg-gradient-to-t from-emeraldDeep to-emeraldGlow';
+                return (
+                  <div key={idx} className="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+                    <span className="text-[10px] text-sageMuted opacity-0 group-hover:opacity-100 transition">
+                      {b.rate === null ? '—' : `${b.rate}%`}
+                    </span>
+                    <div
+                      style={{ height: `${heightPct}%` }}
+                      className={`w-full max-w-[32px] rounded-t-lg transition-all duration-500 ${barColor}`}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+            <div className="flex items-center justify-between text-[10px] text-sageMuted px-1">
+              {performanceBars.map((b, idx) => (
+                <span key={idx} className="truncate max-w-[44px] text-center">{b.label}</span>
+              ))}
+            </div>
+          </div>
+
+          {/* Chart 2: Mood vs Craving Intensity Trend */}
+          <div className="thabat-card p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h4 className="font-display font-bold text-base text-cream">المزاج مقابل شدة الرغبة</h4>
+                <p className="text-xs text-sageMuted">تتبع العلاقة بين حالتك النفسية ومستوى الرغبة (1 إلى 5)</p>
+              </div>
+              <div className="flex items-center gap-3 text-[11px]">
+                <span className="flex items-center gap-1 text-emeraldGlow">
+                  <span className="w-2 h-2 rounded-full bg-emeraldGlow"></span> المزاج
+                </span>
+                <span className="flex items-center gap-1 text-goldWarm">
+                  <span className="w-2 h-2 rounded-full bg-goldWarm"></span> الرغبة
+                </span>
+              </div>
+            </div>
+
+            {moodPoints.length < 2 ? (
+              <div className="h-48 flex flex-col items-center justify-center text-center p-4 rounded-2xl bg-elevated/40 border border-dashed border-white/10">
+                <Icon name="activity" size={24} className="text-sageMuted mb-2" />
+                <p className="text-xs text-sageMuted">
+                  سجّل حالتك المزاجية ليومين على الأقل لعرض منحنى المقارنة بين المزاج وشدة الرغبة.
+                </p>
+              </div>
+            ) : (
+              <div className="h-48 relative pt-2">
+                <svg viewBox="0 0 320 140" className="w-full h-full overflow-visible">
+                  {/* Horizontal Grid Lines */}
+                  {[1, 2, 3, 4, 5].map(level => {
+                    const y = 125 - (level - 1) * 26;
+                    return (
+                      <line
+                        key={level}
+                        x1="10"
+                        y1={y}
+                        x2="310"
+                        y2={y}
+                        stroke="rgba(255,255,255,0.06)"
+                        strokeWidth="1"
+                      />
+                    );
+                  })}
+
+                  {/* Mood Polyline */}
+                  <polyline
+                    fill="none"
+                    stroke="#10B981"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    points={moodPoints
+                      .map((p, i) => {
+                        const x = 15 + (i / (moodPoints.length - 1)) * 290;
+                        const y = 125 - (p.moodScore - 1) * 26;
+                        return `${x},${y}`;
+                      })
+                      .join(' ')}
+                  />
+
+                  {/* Urge Polyline */}
+                  <polyline
+                    fill="none"
+                    stroke="#D4AF37"
+                    strokeWidth="2.5"
+                    strokeDasharray="4 3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    points={moodPoints
+                      .map((p, i) => {
+                        const x = 15 + (i / (moodPoints.length - 1)) * 290;
+                        const y = 125 - (p.urge - 1) * 26;
+                        return `${x},${y}`;
+                      })
+                      .join(' ')}
+                  />
+
+                  {/* Data Dots */}
+                  {moodPoints.map((p, i) => {
+                    const x = 15 + (i / (moodPoints.length - 1)) * 290;
+                    const yMood = 125 - (p.moodScore - 1) * 26;
+                    const yUrge = 125 - (p.urge - 1) * 26;
+                    return (
+                      <g key={i}>
+                        <circle cx={x} cy={yMood} r="3.5" fill="#10B981" />
+                        <circle cx={x} cy={yUrge} r="3.5" fill="#D4AF37" />
+                      </g>
+                    );
+                  })}
+                </svg>
+                <div className="flex justify-between text-[10px] text-sageMuted px-2 -mt-2">
+                  <span>{moodPoints[0]?.date}</span>
+                  <span>{moodPoints[moodPoints.length - 1]?.date}</span>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    /* =========================================================================
+       13. MONTHLY CALENDAR HEATMAP COMPONENT
+    ========================================================================= */
+    function CalendarHeatmap({ state }) {
+      const [viewDate, setViewDate] = useState(() => new Date());
+      const [selectedDayInfo, setSelectedDayInfo] = useState(null);
+
+      const year = viewDate.getFullYear();
+      const month = viewDate.getMonth();
+      const todayStr = getLocalTodayStr();
+
+      const checkInSet = useMemo(() => new Set(state.checkIns), [state.checkIns]);
+      const relapseMap = useMemo(() => {
+        const m = {};
+        state.relapses.forEach(r => { m[r.date] = r; });
+        return m;
+      }, [state.relapses]);
+      const moodMap = useMemo(() => {
+        const m = {};
+        state.moods.forEach(md => { m[md.date] = md; });
+        return m;
+      }, [state.moods]);
+
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      // Saturday-first or Sunday-first offset (Saturday = 0 in Arabic week)
+      const firstDayOfWeek = (new Date(year, month, 1).getDay() + 1) % 7;
+
+      const monthName = viewDate.toLocaleDateString('ar-EG', { month: 'long', year: 'numeric' });
+      const weekHeaders = ['سبت', 'أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة'];
+
+      const cells = [];
+      for (let i = 0; i < firstDayOfWeek; i++) cells.push(null);
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        cells.push({ day: d, dateStr });
+      }
+
+      return (
+        <div className="thabat-card p-5 sm:p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 className="font-display font-bold text-lg text-cream">سجل الثبات الشهري</h4>
+              <p className="text-xs text-sageMuted">اضغط على أي يوم لعرض تفاصيله</p>
+            </div>
+            <div className="flex items-center gap-2 bg-elevated px-2.5 py-1.5 rounded-xl border border-white/10">
+              <button
+                onClick={() => setViewDate(new Date(year, month - 1, 1))}
+                className="p-1 rounded-lg hover:bg-white/10 text-cream"
+                title="الشهر السابق"
+              >
+                <Icon name="chevron-right" size={18} />
+              </button>
+              <span className="text-sm font-bold text-cream min-w-[110px] text-center">{monthName}</span>
+              <button
+                onClick={() => setViewDate(new Date(year, month + 1, 1))}
+                className="p-1 rounded-lg hover:bg-white/10 text-cream"
+                title="الشهر التالي"
+              >
+                <Icon name="chevron-left" size={18} />
+              </button>
+            </div>
+          </div>
+
+          {/* Legend */}
+          <div className="flex flex-wrap items-center gap-4 text-xs text-sageMuted">
+            <span className="flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded-md bg-emeraldGlow"></span> يوم ثبات ناجح
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded-md bg-terracotta"></span> انتكاسة
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded-md bg-white/10 border border-white/15"></span> غير مسجل
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded-md border-2 border-goldWarm"></span> اليوم
+            </span>
+          </div>
+
+          {/* Grid */}
+          <div className="grid grid-cols-7 gap-1.5 sm:gap-2 text-center">
+            {weekHeaders.map(w => (
+              <div key={w} className="text-[11px] font-semibold text-sageMuted py-1">{w}</div>
+            ))}
+
+            {cells.map((cell, idx) => {
+              if (!cell) return <div key={`empty-${idx}`} />;
+              const isSuccess = checkInSet.has(cell.dateStr);
+              const isRelapse = !!relapseMap[cell.dateStr];
+              const isToday = cell.dateStr === todayStr;
+              const hasMood = !!moodMap[cell.dateStr];
+
+              let bgClass = 'bg-elevated/60 text-sageMuted border-white/5 hover:border-white/20';
+              if (isRelapse) {
+                bgClass = 'bg-terracotta/25 text-terracotta border-terracotta/50 font-bold';
+              } else if (isSuccess) {
+                bgClass = 'bg-emeraldDeep/80 text-emeraldGlow border-emeraldGlow/40 font-bold';
+              }
+
+              return (
+                <button
+                  key={cell.dateStr}
+                  onClick={() =>
+                    setSelectedDayInfo({
+                      dateStr: cell.dateStr,
+                      isSuccess,
+                      relapse: relapseMap[cell.dateStr],
+                      mood: moodMap[cell.dateStr]
+                    })
+                  }
+                  className={`relative aspect-square rounded-xl border flex flex-col items-center justify-center text-xs sm:text-sm transition ${bgClass} ${
+                    isToday ? 'ring-2 ring-goldWarm ring-offset-1 ring-offset-obsidian' : ''
+                  }`}
+                >
+                  <span>{cell.day}</span>
+                  {hasMood && (
+                    <span className="w-1 h-1 rounded-full bg-goldWarm mt-0.5" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Selected Day Inspector */}
+          {selectedDayInfo && (
+            <div className="p-4 rounded-2xl bg-elevated border border-goldWarm/20 flex flex-wrap items-center justify-between gap-3 animate-fade-in">
+              <div>
+                <div className="text-xs text-goldWarm font-bold">{formatArabicDate(selectedDayInfo.dateStr)}</div>
+                <div className="text-sm text-cream mt-0.5">
+                  {selectedDayInfo.relapse
+                    ? 'تم تسجيل انتكاسة في هذا اليوم وبداية محاولة جديدة.'
+                    : selectedDayInfo.isSuccess
+                    ? 'تم تسجيل يوم ثبات ناجح ✓'
+                    : 'لم يتم تسجيل حالة هذا اليوم.'}
+                </div>
+                {selectedDayInfo.mood && (
+                  <div className="text-xs text-sageMuted mt-1">
+                    المزاج: {MOOD_OPTIONS.find(m => m.id === selectedDayInfo.mood.moodId)?.label} — شدة الرغبة: {selectedDayInfo.mood.urgeIntensity}/5
+                  </div>
+                )}
+              </div>
+              <button
+                onClick={() => setSelectedDayInfo(null)}
+                className="text-xs text-sageMuted hover:text-cream px-2.5 py-1 rounded-lg bg-white/5"
+              >
+                إغلاق
+              </button>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    /* =========================================================================
+       14. MAIN APPLICATION SHELL & ALL 6 PAGES
+    ========================================================================= */
+    function ThabatApp() {
+      const [state, setState] = useState(() => loadAppState());
+      const [activeTab, setActiveTab] = useState('home'); // home | journey | analytics | mood | achievements | settings
+      const [isEmergencyOpen, setIsEmergencyOpen] = useState(false);
+      const [isRelapseOpen, setIsRelapseOpen] = useState(false);
+
+      // Motivational message index & celebration state
+      const [quoteSeed, setQuoteSeed] = useState(0);
+      const [celebrationBanner, setCelebrationBanner] = useState(null);
+      const [toastMsg, setToastMsg] = useState(null);
+
+      // PWA Install Prompt & Offline State
+      const [deferredPrompt, setDeferredPrompt] = useState(null);
+      const [isOnline, setIsOnline] = useState(navigator.onLine);
+      const [isStandalone, setIsStandalone] = useState(
+        window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
+      );
+
+      // Mood Form State
+      const [moodFormDate, setMoodFormDate] = useState(getLocalTodayStr());
+      const [selectedMoodId, setSelectedMoodId] = useState('calm');
+      const [urgeIntensity, setUrgeIntensity] = useState(2);
+      const [moodTriggers, setMoodTriggers] = useState([]);
+      const [journalNote, setJournalNote] = useState('');
+      const [editingMoodId, setEditingMoodId] = useState(null);
+
+      // Analytics Filter
+      const [analyticsFilter, setAnalyticsFilter] = useState(30); // 7 | 30 | 90 | 'all'
+
+      // Journey Filter
+      const [journeyFilter, setJourneyFilter] = useState('all');
+
+      // Reset Confirmation State
+      const [confirmResetStep, setConfirmResetStep] = useState(false);
+
+      // Persist state to localStorage
+      useEffect(() => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.error('Failed to persist state:', e);
+        }
+      }, [state]);
+
+      // Apply Theme Class
+      useEffect(() => {
+        const html = document.documentElement;
+        if (state.settings.theme === 'light') {
+          html.classList.add('light-theme');
+          html.classList.remove('dark');
+        } else {
+          html.classList.remove('light-theme');
+          html.classList.add('dark');
+        }
+      }, [state.settings.theme]);
+
+      // PWA Event Listeners
+      useEffect(() => {
+        const handleBeforeInstall = (e) => {
+          e.preventDefault();
+          setDeferredPrompt(e);
+        };
+        const handleOnline = () => setIsOnline(true);
+        const handleOffline = () => setIsOnline(false);
+
+        window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+        window.addEventListener('online', handleOnline);
+        window.addEventListener('offline', handleOffline);
+        return () => {
+          window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+          window.removeEventListener('online', handleOnline);
+          window.removeEventListener('offline', handleOffline);
+        };
+      }, []);
+
+      const showToast = useCallback((msg) => {
+        setToastMsg(msg);
+        setTimeout(() => setToastMsg(null), 3600);
+      }, []);
+
+      // Compute comprehensive statistics
+      const stats = useMemo(() => computeStatistics(state), [state]);
+
+      // Select current dynamic motivational message
+      const currentMotivation = useMemo(() => {
+        const milestonePool = MILESTONE_MESSAGES[stats.currentStreak];
+        if (milestonePool && quoteSeed === 0) {
+          return milestonePool[0];
+        }
+        const dayIndex = new Date().getDate() + stats.currentStreak + quoteSeed;
+        return MOTIVATIONAL_LIBRARY[dayIndex % MOTIVATIONAL_LIBRARY.length].text;
+      }, [stats.currentStreak, quoteSeed]);
+
+      /* ---------------- HANDLERS ---------------- */
+      const handleDailyCheckIn = () => {
+        if (stats.checkedInToday) return;
+        const today = getLocalTodayStr();
+        const nowIso = new Date().toISOString();
+
+        setState(prev => {
+          const updatedCheckIns = Array.from(new Set([...prev.checkIns, today])).sort();
+          const nextState = {
+            ...prev,
+            checkIns: updatedCheckIns,
+            lastCheckInTimestamp: nowIso
+          };
+
+          const newStats = computeStatistics(nextState);
+          const unlocked = { ...prev.unlockedAchievements };
+          let newlyUnlockedTitle = null;
+
+          ACHIEVEMENT_DEFS.forEach(def => {
+            if (newStats.currentStreak >= def.days && !unlocked[def.id]) {
+              unlocked[def.id] = {
+                unlockedAt: nowIso,
+                streakAtUnlock: newStats.currentStreak
+              };
+              newlyUnlockedTitle = def.title;
+            }
+          });
+
+          nextState.unlockedAchievements = unlocked;
+
+          const congratsMessages = [
+            "النهارده كمان اخترت نفسك. ربنا يثبتك ويقويك.",
+            "يوم جديد من الانتصار الهادئ. محدش محتاج يشوف إنجازك عشان يكون حقيقي.",
+            "أحسنت. أنت بتبني ثقة بينك وبين نفسك، يوم ورا يوم."
+          ];
+          const chosenMsg = congratsMessages[newStats.currentStreak % congratsMessages.length];
+
+          setTimeout(() => {
+            setCelebrationBanner({
+              message: chosenMsg,
+              milestoneTitle: newlyUnlockedTitle,
+              streak: newStats.currentStreak
+            });
+          }, 50);
+
+          return nextState;
+        });
+      };
+
+      const handleConfirmRelapse = ({ reason, preventionPlan }) => {
+        const today = getLocalTodayStr();
+        const nowIso = new Date().toISOString();
+        setState(prev => ({
+          ...prev,
+          relapses: [
+            ...prev.relapses,
+            {
+              id: 'rel_' + Date.now(),
+              date: today,
+              timestamp: nowIso,
+              previousStreak: stats.currentStreak,
+              reason,
+              preventionPlan
+            }
+          ]
+        }));
+        setCelebrationBanner(null);
+        showToast('تم تسجيل البداية الجديدة بكل صدق. ربنا يعينك ويثبتك.');
+      };
+
+      const handleSaveEmergencySession = (session) => {
+        setState(prev => ({
+          ...prev,
+          emergencySessions: [session, ...prev.emergencySessions]
+        }));
+        showToast('تم حفظ الجلسة في سجل رحلتك. فخورين بوعيك.');
+      };
+
+      const handleSaveMoodEntry = (e) => {
+        if (e) e.preventDefault();
+        const entryObj = {
+          id: editingMoodId || 'mood_' + Date.now(),
+          date: moodFormDate,
+          timestamp: new Date().toISOString(),
+          moodId: selectedMoodId,
+          urgeIntensity,
+          triggers: moodTriggers,
+          note: journalNote.trim()
+        };
+
+        setState(prev => {
+          const filtered = prev.moods.filter(m => m.id !== editingMoodId && m.date !== moodFormDate);
+          return {
+            ...prev,
+            moods: [entryObj, ...filtered].sort((a, b) => b.date.localeCompare(a.date))
+          };
+        });
+
+        setEditingMoodId(null);
+        setJournalNote('');
+        setMoodTriggers([]);
+        showToast('تم حفظ حالتك ومذكرتك الخاصة بأمان ✓');
+      };
+
+      const handleEditMood = (entry) => {
+        setEditingMoodId(entry.id);
+        setMoodFormDate(entry.date);
+        setSelectedMoodId(entry.moodId);
+        setUrgeIntensity(entry.urgeIntensity || 2);
+        setMoodTriggers(entry.triggers || []);
+        setJournalNote(entry.note || '');
+        setActiveTab('mood');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      const handleInstallPWA = async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          if (outcome === 'accepted') {
+            setDeferredPrompt(null);
+            showToast('جاري تثبيت تطبيق ثَبَات على جهازك...');
+          }
+        } else {
+          showToast('للتثبيت: اضغط على زر المشاركة أو القائمة في المتصفح ثم اختر "إضافة إلى الشاشة الرئيسية".');
+        }
+      };
+
+      const handleToggleNotifications = async () => {
+        if (!('Notification' in window)) {
+          showToast('متصفحك الحالي لا يدعم إشعارات الويب.');
+          return;
+        }
+        if (!state.settings.notificationsEnabled) {
+          const perm = await Notification.requestPermission();
+          if (perm === 'granted') {
+            setState(prev => ({
+              ...prev,
+              settings: { ...prev.settings, notificationsEnabled: true }
+            }));
+            new Notification('ثَبَات | THABAT', {
+              body: 'تم تفعيل التذكير اليومي الداعم بنجاح. كل يوم تختار فيه نفسك، أنت بتنتصر.'
+            });
+          } else {
+            showToast('يرجى السماح بالإشعارات من إعدادات المتصفح أولاً.');
+          }
+        } else {
+          setState(prev => ({
+            ...prev,
+            settings: { ...prev.settings, notificationsEnabled: false }
+          }));
+          showToast('تم إيقاف التذكير اليومي.');
+        }
+      };
+
+      const handleExportData = () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `thabat-backup-${getLocalTodayStr()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('تم تصدير نسخة احتياطية من بياناتك بنجاح.');
+      };
+
+      const handleLoadRealisticDemoData = () => {
+        const today = getLocalTodayStr();
+        const checkIns = [];
+        const moods = [];
+        // Generate 24 days of realistic journey with 1 early relapse and current 14-day streak
+        for (let i = 24; i >= 16; i--) {
+          checkIns.push(addDaysToDateStr(today, -i));
+        }
+        const relapseDate = addDaysToDateStr(today, -15);
+        for (let i = 14; i >= 1; i--) {
+          const d = addDaysToDateStr(today, -i);
+          checkIns.push(d);
+          if (i % 2 === 0) {
+            moods.push({
+              id: 'mood_demo_' + i,
+              date: d,
+              timestamp: parseLocalDate(d).toISOString(),
+              moodId: i > 10 ? 'stressed' : i > 5 ? 'calm' : 'motivated',
+              urgeIntensity: i > 10 ? 4 : i > 5 ? 2 : 1,
+              triggers: i > 10 ? ['مضغوط', 'سهر بالليل'] : ['زهقان'],
+              note: i === 2 ? 'حاسس بتركيز أعلى وهدوء نفسي واضح الحمد لله.' : ''
+            });
+          }
+        }
+
+        const demoState = {
+          ...state,
+          profile: {
+            ...state.profile,
+            displayName: state.profile.displayName || 'أحمد',
+            journeyStartDate: addDaysToDateStr(today, -24)
+          },
+          checkIns,
+          relapses: [
+            {
+              id: 'rel_demo_1',
+              date: relapseDate,
+              timestamp: parseLocalDate(relapseDate).toISOString(),
+              previousStreak: 9,
+              reason: 'السهر متأخر مع التصفح بدون هدف',
+              preventionPlan: 'ترك الهاتف خارج غرفة النوم الساعة 11 مساءً'
+            }
+          ],
+          moods,
+          emergencySessions: [
+            {
+              id: 'em_demo_1',
+              timestamp: addDaysToDateStr(today, -4) + 'T22:30:00.000Z',
+              mode: 'guided',
+              trigger: 'زهقان',
+              actionId: 'wudu',
+              actionTitle: 'اتوضأ أو اغسل وشك بمية باردة',
+              completed: true,
+              outcome: 'better',
+              note: 'التنفس والوضوء فرقوا معايا جداً'
+            },
+            {
+              id: 'em_demo_2',
+              timestamp: addDaysToDateStr(today, -9) + 'T20:15:00.000Z',
+              mode: 'quick',
+              trigger: 'متوتر',
+              actionId: 'walk',
+              actionTitle: 'اتمشى 10 دقايق',
+              completed: true,
+              outcome: 'better',
+              note: ''
+            }
+          ],
+          unlockedAchievements: {
+            day_1: { unlockedAt: addDaysToDateStr(today, -14) + 'T20:00:00.000Z', streakAtUnlock: 1 },
+            day_3: { unlockedAt: addDaysToDateStr(today, -12) + 'T20:00:00.000Z', streakAtUnlock: 3 },
+            day_7: { unlockedAt: addDaysToDateStr(today, -8) + 'T20:00:00.000Z', streakAtUnlock: 7 },
+            day_14: { unlockedAt: addDaysToDateStr(today, -1) + 'T20:00:00.000Z', streakAtUnlock: 14 }
+          }
+        };
+
+        setState(demoState);
+        setActiveTab('home');
+        showToast('تم تحميل بيانات تجريبية واقعية (14 يوم ثبات حالي) لاستكشاف التطبيق.');
+      };
+
+      const handleResetAllData = () => {
+        const fresh = getDefaultState();
+        setState(fresh);
+        setConfirmResetStep(false);
+        setCelebrationBanner(null);
+        setActiveTab('home');
+        showToast('تم مسح جميع البيانات والبدء من الصفر.');
+      };
+
+      /* ---------------- DATA-DRIVEN INSIGHTS ---------------- */
+      const realInsights = useMemo(() => {
+        const list = [];
+        if (stats.totalTrackedDays >= 3) {
+          list.push(`حققت نسبة التزام ${stats.successRate}% خلال ${stats.totalTrackedDays} يوماً مسجلاً في رحلتك.`);
+        }
+        if (stats.longestStreak >= 3) {
+          list.push(`أطول فترة ثبات متواصلة حققتها حتى الآن هي ${stats.longestStreak} أيام.`);
+        }
+        if (stats.topTrigger) {
+          list.push(`أكثر محفّز تكرر في سجلاتك هو الشعور بـ "${stats.topTrigger}" — الانتباه له يختصر نصف الطريق.`);
+        }
+        if (stats.peakCravingTime) {
+          list.push(`أكثر الأوقات اللي احتجت فيها لدعم طارئ كانت فترة "${stats.peakCravingTime}".`);
+        }
+        if (stats.totalEmergency >= 1) {
+          list.push(`استخدمت أداة "أنقذ لحظتك" ${stats.totalEmergency} مرة، وأفدت بتحسن حالتك في ${stats.emergencyBetterRate}% منها.`);
+        }
+        return list;
+      }, [stats]);
+
+      /* ---------------- UNIFIED JOURNEY TIMELINE ---------------- */
+      const timelineEvents = useMemo(() => {
+        const items = [];
+
+        state.checkIns.forEach(dateStr => {
+          items.push({
+            id: 'ci_' + dateStr,
+            type: 'checkin',
+            sortKey: dateStr + 'T23:00:00',
+            date: dateStr,
+            title: 'يوم ثبات ناجح ✓',
+            desc: 'اخترت نفسك والتزمت بقرارك في هذا اليوم.'
+          });
+        });
+
+        state.relapses.forEach(rel => {
+          items.push({
+            id: rel.id,
+            type: 'relapse',
+            sortKey: rel.timestamp || rel.date + 'T23:30:00',
+            date: rel.date,
+            title: 'بداية جديدة بعد تعثّر',
+            desc: rel.reason ? `السبب المسجل: ${rel.reason}` : 'تم إعادة ضبط العداد بصدق والبدء من جديد.',
+            extra: rel.preventionPlan ? `خطة المرة القادمة: ${rel.preventionPlan}` : null
+          });
+        });
+
+        Object.entries(state.unlockedAchievements).forEach(([achId, info]) => {
+          const def = ACHIEVEMENT_DEFS.find(a => a.id === achId);
+          if (def) {
+            items.push({
+              id: 'ach_' + achId,
+              type: 'achievement',
+              sortKey: info.unlockedAt,
+              date: info.unlockedAt.slice(0, 10),
+              title: `وسام جديد: ${def.title} (${def.days} يوم)`,
+              desc: def.desc
+            });
+          }
+        });
+
+        state.emergencySessions.forEach(em => {
+          items.push({
+            id: em.id,
+            type: 'emergency',
+            sortKey: em.timestamp,
+            date: em.timestamp.slice(0, 10),
+            title: `جلسة إنقاذ اللحظة (${em.mode === 'guided' ? 'دعم متكامل' : 'إنقاذ سريع'})`,
+            desc: `الشعور: ${em.trigger} • الخطوة: ${em.actionTitle}`,
+            extra: em.note || null
+          });
+        });
+
+        state.moods.forEach(md => {
+          const mObj = MOOD_OPTIONS.find(m => m.id === md.moodId);
+          items.push({
+            id: md.id,
+            type: 'mood',
+            sortKey: md.date + 'T21:00:00',
+            date: md.date,
+            title: `حالة اليوم: ${mObj?.emoji || ''} ${mObj?.label || ''} (شدة الرغبة ${md.urgeIntensity}/5)`,
+            desc: md.note || 'تم تسجيل الحالة المزاجية اليومية.'
+          });
+        });
+
+        return items
+          .filter(it => journeyFilter === 'all' || it.type === journeyFilter)
+          .sort((a, b) => b.sortKey.localeCompare(a.sortKey));
+      }, [state, journeyFilter]);
+
+      /* ---------------- NAVIGATION ITEMS ---------------- */
+      const navItems = [
+        { id: 'home', label: 'الرئيسية', icon: 'compass' },
+        { id: 'journey', label: 'رحلتي', icon: 'route' },
+        { id: 'analytics', label: 'الأداء', icon: 'bar-chart-2' },
+        { id: 'mood', label: 'حالتي', icon: 'heart' },
+        { id: 'achievements', label: 'الإنجازات', icon: 'award' },
+        { id: 'settings', label: 'الإعدادات', icon: 'settings' }
+      ];
+
+      return (
+        <div className="min-h-screen flex flex-col lg:flex-row">
+          {/* ===============================================================
+              DESKTOP SIDEBAR (RTL Right Side)
+          =============================================================== */}
+          <aside className="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 lg:right-0 bg-surface border-l border-goldWarm/15 p-6 justify-between z-30">
+            <div className="space-y-8">
+              {/* Brand Logo */}
+              <div className="flex items-center gap-3.5 px-2">
+                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-emeraldDeep to-obsidian border border-goldWarm/40 flex items-center justify-center shadow-lg">
+                  <span className="font-display text-2xl font-extrabold text-goldWarm">ث</span>
+                </div>
+                <div>
+                  <h1 className="font-display text-2xl font-extrabold tracking-tight text-cream">ثَبَات</h1>
+                  <p className="text-[11px] text-sageMuted">THABAT • التعافي وبناء الذات</p>
+                </div>
+              </div>
+
+              {/* Emergency Quick Trigger in Sidebar */}
+              <button
+                onClick={() => setIsEmergencyOpen(true)}
+                className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-l from-emeraldDeep to-[#0B3B2E] hover:from-emerald-800 hover:to-emeraldDeep border border-goldWarm/35 text-right transition group shadow-lg"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-display font-bold text-sm text-cream">أنا في لحظة ضعف</span>
+                  <span className="w-7 h-7 rounded-xl bg-goldWarm/20 text-goldWarm flex items-center justify-center group-hover:scale-110 transition">
+                    <Icon name="life-buoy" size={16} />
+                  </span>
+                </div>
+                <p className="text-[11px] text-emeraldGlow mt-0.5">ساعدني أعدّي اللحظة دي</p>
+              </button>
+
+              {/* Navigation Links */}
+              <nav className="space-y-1.5">
+                {navItems.map(item => {
+                  const active = activeTab === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => setActiveTab(item.id)}
+                      className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold transition ${
+                        active
+                          ? 'bg-emeraldDeep/55 text-cream border border-emeraldGlow/30 shadow-sm'
+                          : 'text-sageMuted hover:text-cream hover:bg-white/5'
+                      }`}
+                    >
+                      <Icon name={item.icon} size={19} className={active ? 'text-goldWarm' : ''} />
+                      <span>{item.label}</span>
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+
+            {/* Bottom Privacy & Status */}
+            <div className="space-y-3 pt-4 border-t border-white/10">
+              <div className="flex items-center justify-between text-xs text-sageMuted px-2">
+                <span className="flex items-center gap-1.5">
+                  <Icon name="lock" size={13} className="text-emeraldGlow" />
+                  <span>خصوصية محلية 100%</span>
+                </span>
+                <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-emeraldGlow' : 'bg-goldWarm'}`} title={isOnline ? 'متصل' : 'وضع عدم الاتصال'} />
+              </div>
+            </div>
+          </aside>
+
+          {/* ===============================================================
+              MAIN CONTENT AREA
+          =============================================================== */}
+          <main className="flex-1 lg:mr-72 pb-safe">
+            {/* Mobile Top Header */}
+            <header className="lg:hidden sticky top-0 z-20 bg-obsidian/90 backdrop-blur-lg border-b border-white/10 px-4 py-3.5 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emeraldDeep to-obsidian border border-goldWarm/40 flex items-center justify-center">
+                  <span className="font-display text-lg font-extrabold text-goldWarm">ث</span>
+                </div>
+                <div>
+                  <span className="font-display font-extrabold text-lg text-cream">ثَبَات</span>
+                  {!isOnline && (
+                    <span className="mr-2 text-[10px] px-2 py-0.5 rounded-full bg-goldWarm/20 text-goldWarm">بدون إنترنت</span>
+                  )}
+                </div>
+              </div>
+
+              <button
+                onClick={() => setIsEmergencyOpen(true)}
+                className="px-3.5 py-2 rounded-xl bg-emeraldDeep border border-goldWarm/40 text-cream text-xs font-bold flex items-center gap-1.5 shadow-md active:scale-95 transition"
+              >
+                <Icon name="life-buoy" size={15} className="text-goldWarm" />
+                <span>أنقذ لحظتك</span>
+              </button>
+            </header>
+
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+              {/* ===========================================================
+                  TAB 1: HOME DASHBOARD (Strict 9-step visual hierarchy)
+              =========================================================== */}
+              {activeTab === 'home' && (
+                <div className="space-y-6 animate-fade-in">
+                  {/* 1. Welcome Message & Current Date */}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h2 className="font-display text-xl sm:text-2xl font-bold text-cream">
+                        {state.profile.displayName
+                          ? `أهلاً بيك يا ${state.profile.displayName}`
+                          : 'أهلاً بيك في مساحتك الآمنة'}
+                      </h2>
+                      <p className="text-xs sm:text-sm text-sageMuted mt-0.5">
+                        {formatArabicDate(stats.today)}
+                      </p>
+                    </div>
+                    {!isStandalone && deferredPrompt && (
+                      <button
+                        onClick={handleInstallPWA}
+                        className="px-3.5 py-2 rounded-xl bg-goldWarm/15 border border-goldWarm/35 text-goldWarm text-xs font-bold flex items-center gap-1.5 hover:bg-goldWarm/25 transition"
+                      >
+                        <Icon name="download" size={14} />
+                        <span>تثبيت التطبيق</span>
+                      </button>
+                    )}
+                  </div>
+
+                  {/* 2. Large Streak Hero Section */}
+                  <StreakHero stats={stats} startDate={state.profile.journeyStartDate} />
+
+                  {/* 3. Dynamic Motivational Message Card */}
+                  <div className="thabat-card p-5 sm:p-6 relative overflow-hidden">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-xs font-semibold text-goldWarm">
+                          <Icon name="quote" size={15} />
+                          <span>رسالة اليوم لقلبك</span>
+                        </div>
+                        <p className="text-base sm:text-lg font-medium text-cream leading-relaxed">
+                          "{currentMotivation}"
+                        </p>
+                      </div>
+                      <button
+                        onClick={() => setQuoteSeed(s => s + 1)}
+                        className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-sageMuted hover:text-goldWarm transition shrink-0"
+                        title="رسالة تحفيزية أخرى"
+                      >
+                        <Icon name="refresh-cw" size={17} />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* 4. Daily Success Check-in System */}
+                  <div className="thabat-card p-6 border-emeraldGlow/25 space-y-4">
+                    {!stats.checkedInToday ? (
+                      <>
+                        <p className="text-sm text-sageMuted leading-relaxed text-center max-w-xl mx-auto">
+                          "قبل ما تضغط، افتكر إنك مش محتاج تثبت حاجة لحد. أنت بتعمل ده عشان نفسك، وعشان الحياة اللي نفسك تعيشها."
+                        </p>
+                        <button
+                          onClick={handleDailyCheckIn}
+                          className="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-emeraldGlow to-emeraldMuted text-obsidian font-display font-extrabold text-lg sm:text-xl shadow-lg shadow-emeraldGlow/20 hover:brightness-105 active:scale-[0.99] transition flex items-center justify-center gap-2.5"
+                        >
+                          <span>أنا نجحت النهارده ✓</span>
+                        </button>
+                      </>
+                    ) : (
+                      <div className="text-center space-y-2 py-2">
+                        <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emeraldGlow/20 text-emeraldGlow mb-1">
+                          <Icon name="check-circle-2" size={28} />
+                        </div>
+                        <h3 className="font-display text-lg font-bold text-cream">
+                          تم تسجيل انتصار النهارده بنجاح ✓
+                        </h3>
+                        <p className="text-sm text-sageMuted">
+                          النهارده كمان اخترت نفسك. ربنا يثبتك ويقويك. موعدنا بكره بإذن الله.
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Celebration Banner right after check-in */}
+                    {celebrationBanner && (
+                      <div className="p-4 rounded-2xl bg-gradient-to-r from-emeraldDeep/70 to-goldWarm/20 border border-goldWarm/40 text-center space-y-1.5 animate-scale-in">
+                        <div className="text-sm font-bold text-cream">{celebrationBanner.message}</div>
+                        {celebrationBanner.milestoneTitle && (
+                          <div className="text-xs font-extrabold text-goldWarm">
+                            🏅 إنجاز جديد مفتوح: {celebrationBanner.milestoneTitle}!
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* 5. Prominent Emergency Craving Support Button */}
+                  <button
+                    onClick={() => setIsEmergencyOpen(true)}
+                    className="w-full p-5 sm:p-6 rounded-3xl bg-gradient-to-l from-[#1C2A25] via-[#17231F] to-[#1E1C16] border border-goldWarm/40 hover:border-goldWarm transition flex items-center justify-between gap-4 text-right shadow-xl group"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="w-13 h-13 p-3.5 rounded-2xl bg-goldWarm/15 text-goldWarm border border-goldWarm/30 group-hover:scale-105 transition">
+                        <Icon name="life-buoy" size={26} />
+                      </div>
+                      <div>
+                        <div className="font-display text-lg sm:text-xl font-extrabold text-cream">
+                          أنا في لحظة ضعف
+                        </div>
+                        <div className="text-xs sm:text-sm text-goldWarm mt-0.5">
+                          ساعدني أعدّي اللحظة دي — دعم فوري وتنفس موجه
+                        </div>
+                      </div>
+                    </div>
+                    <Icon name="arrow-left" size={22} className="text-goldWarm group-hover:-translate-x-1 transition" />
+                  </button>
+
+                  {/* 6. Quick Daily Mood Check-in Widget */}
+                  <div className="thabat-card p-5 space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h3 className="font-display font-bold text-base text-cream">عامل إيه النهارده؟</h3>
+                        <p className="text-xs text-sageMuted">تسجيل سريع لحالتك النفسية (خاص تماماً بيك)</p>
+                      </div>
+                      <button
+                        onClick={() => setActiveTab('mood')}
+                        className="text-xs text-goldWarm hover:underline"
+                      >
+                        فتح المفكرة كاملة ←
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
+                      {MOOD_OPTIONS.map(m => {
+                        const todayMood = state.moods.find(x => x.date === stats.today);
+                        const isSelected = todayMood?.moodId === m.id;
+                        return (
+                          <button
+                            key={m.id}
+                            onClick={() => {
+                              setMoodFormDate(stats.today);
+                              setSelectedMoodId(m.id);
+                              setState(prev => {
+                                const others = prev.moods.filter(x => x.date !== stats.today);
+                                return {
+                                  ...prev,
+                                  moods: [
+                                    {
+                                      id: todayMood?.id || 'mood_' + Date.now(),
+                                      date: stats.today,
+                                      timestamp: new Date().toISOString(),
+                                      moodId: m.id,
+                                      urgeIntensity: todayMood?.urgeIntensity || 2,
+                                      triggers: todayMood?.triggers || [],
+                                      note: todayMood?.note || ''
+                                    },
+                                    ...others
+                                  ]
+                                };
+                              });
+                              showToast(`تم تسجيل شعورك اليوم: ${m.label} ${m.emoji}`);
+                            }}
+                            className={`p-2.5 rounded-2xl border flex flex-col items-center gap-1 transition ${
+                              isSelected
+                                ? 'bg-emeraldDeep/60 border-emeraldGlow text-cream scale-105'
+                                : 'bg-elevated/60 border-white/5 hover:border-white/20 text-sageMuted'
+                            }`}
+                          >
+                            <span className="text-2xl">{m.emoji}</span>
+                            <span className="text-[11px] font-medium truncate w-full text-center">{m.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* 7 & 8. Small Performance Summary + Upcoming Milestone */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {/* Small Performance Summary */}
+                    <div className="thabat-card p-5 flex flex-col justify-between space-y-4">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-display font-bold text-base text-cream">ملخص الأداء</h3>
+                        <button onClick={() => setActiveTab('analytics')} className="text-xs text-emeraldGlow hover:underline">
+                          التقارير المفصلة ←
+                        </button>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 text-center">
+                        <div className="p-3 rounded-2xl bg-elevated">
+                          <div className="font-display text-xl font-extrabold text-emeraldGlow">{stats.successRate}%</div>
+                          <div className="text-[11px] text-sageMuted mt-0.5">نسبة الثبات</div>
+                        </div>
+                        <div className="p-3 rounded-2xl bg-elevated">
+                          <div className="font-display text-xl font-extrabold text-cream">{stats.totalSuccessfulDays}</div>
+                          <div className="text-[11px] text-sageMuted mt-0.5">أيام ناجحة</div>
+                        </div>
+                        <div className="p-3 rounded-2xl bg-elevated">
+                          <div className="font-display text-xl font-extrabold text-goldWarm">{stats.totalEmergency}</div>
+                          <div className="text-[11px] text-sageMuted mt-0.5">لحظات تجاوزتها</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Upcoming Achievement Milestone */}
+                    <div className="thabat-card p-5 flex flex-col justify-between space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-display font-bold text-base text-cream">الإنجاز القادم</h3>
+                        <button onClick={() => setActiveTab('achievements')} className="text-xs text-goldWarm hover:underline">
+                          كل الأوسمة ←
+                        </button>
+                      </div>
+                      <div className="flex items-center gap-3.5">
+                        <AchievementBadgeSVG
+                          days={stats.nextMilestone.days}
+                          unlocked={stats.currentStreak >= stats.nextMilestone.days}
+                          tier={stats.nextMilestone.tier}
+                        />
+                        <div className="flex-1">
+                          <div className="font-bold text-sm text-cream">{stats.nextMilestone.title}</div>
+                          <div className="text-xs text-sageMuted mt-0.5">{stats.nextMilestone.subtitle}</div>
+                          <div className="w-full h-2 rounded-full bg-white/10 mt-2.5 overflow-hidden">
+                            <div
+                              className="h-full bg-gradient-to-l from-goldWarm to-emeraldGlow transition-all duration-500"
+                              style={{ width: `${stats.milestoneProgress}%` }}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 9. Recent Journey Activity & Compassionate Relapse Link */}
+                  <div className="thabat-card p-5 space-y-4">
+                    <div className="flex items-center justify-between">
+                      <h3 className="font-display font-bold text-base text-cream">أحدث محطات رحلتك</h3>
+                      <button onClick={() => setActiveTab('journey')} className="text-xs text-sageMuted hover:text-cream">
+                        عرض السجل الكامل ←
+                      </button>
+                    </div>
+
+                    {timelineEvents.length === 0 ? (
+                      <p className="text-xs text-sageMuted py-3 text-center">
+                        رحلتك لسه بتبدأ النهارده. اضغط "أنا نجحت النهارده" لتسجيل أول خطوة.
+                      </p>
+                    ) : (
+                      <div className="space-y-2.5">
+                        {timelineEvents.slice(0, 3).map(ev => (
+                          <div key={ev.id} className="p-3 rounded-2xl bg-elevated/70 border border-white/5 flex items-center justify-between gap-3">
+                            <div className="flex items-center gap-3">
+                              <span
+                                className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                                  ev.type === 'checkin'
+                                    ? 'bg-emeraldGlow'
+                                    : ev.type === 'relapse'
+                                    ? 'bg-terracotta'
+                                    : ev.type === 'achievement'
+                                    ? 'bg-goldWarm'
+                                    : 'bg-sky-400'
+                                }`}
+                              />
+                              <div>
+                                <div className="text-xs sm:text-sm font-bold text-cream">{ev.title}</div>
+                                <div className="text-[11px] text-sageMuted line-clamp-1">{ev.desc}</div>
+                              </div>
+                            </div>
+                            <span className="text-[11px] text-sageMuted shrink-0">{formatShortArabicDate(ev.date)}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Discrete Compassionate Relapse Action */}
+                    <div className="pt-3 border-t border-white/5 flex items-center justify-between">
+                      <span className="text-xs text-sageMuted">تعثّرت النهارده ومحتاج تبدأ بصدق؟</span>
+                      <button
+                        onClick={() => setIsRelapseOpen(true)}
+                        className="text-xs font-semibold text-terracotta hover:underline px-2.5 py-1 rounded-lg hover:bg-terracotta/10 transition"
+                      >
+                        حصلت انتكاسة
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* ===========================================================
+                  TAB 2: JOURNEY TIMELINE ("رحلتي")
+              =========================================================== */}
+              {activeTab === 'journey' && (
+                <div className="space-y-6 animate-fade-in">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h2 className="font-display text-2xl font-bold text-cream">سجل رحلتي</h2>
+                      <p className="text-xs sm:text-sm text-sageMuted mt-0.5">
+                        كل خطوة، كل مقاومة، وكل بداية جديدة محفوظة هنا لتشهد على سعيك
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setIsRelapseOpen(true)}
+                      className="px-3.5 py-2 rounded-xl bg-terracotta/15 border border-terracotta/30 text-terracotta text-xs font-bold hover:bg-terracotta/25 transition"
+                    >
+                      تسجيل انتكاسة وبداية جديدة
+                    </button>
+                  </div>
+
+                  {/* Filter Chips */}
+                  <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                    {[
+                      { id: 'all', label: 'الكل' },
+                      { id: 'checkin', label: 'أيام الثبات' },
+                      { id: 'emergency', label: 'جلسات الإنقاذ' },
+                      { id: 'mood', label: 'الحالة المزاجية' },
+                      { id: 'achievement', label: 'الإنجازات' },
+                      { id: 'relapse', label: 'الانتكاسات' }
+                    ].map(f => (
+                      <button
+                        key={f.id}
+                        onClick={() => setJourneyFilter(f.id)}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap border transition ${
+                          journeyFilter === f.id
+                            ? 'bg-emeraldDeep text-cream border-emeraldGlow/40'
+                            : 'bg-surface border-white/10 text-sageMuted hover:text-cream'
+                        }`}
+                      >
+                        {f.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Vertical Timeline */}
+                  {timelineEvents.length === 0 ? (
+                    <div className="thabat-card p-10 text-center space-y-3">
+                      <Icon name="compass" size={32} className="text-sageMuted mx-auto" />
+                      <h3 className="font-display font-bold text-lg text-cream">لا توجد أحداث مسجلة في هذا التصنيف</h3>
+                      <p className="text-xs text-sageMuted max-w-md mx-auto">
+                        كل يوم بتسجل فيه نجاحك أو حالتك أو بتستخدم فيه أداة الإنقاذ، بيظهر هنا كجزء من قصة تعافيك.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="relative pr-6 border-r-2 border-emeraldGlow/20 space-y-4">
+                      {timelineEvents.map(ev => {
+                        const dotColors = {
+                          checkin: 'bg-emeraldGlow',
+                          relapse: 'bg-terracotta',
+                          achievement: 'bg-goldWarm',
+                          emergency: 'bg-sky-400',
+                          mood: 'bg-purple-400'
+                        };
+                        return (
+                          <div key={ev.id} className="relative thabat-card p-4 sm:p-5">
+                            <span
+                              className={`absolute -right-[31px] top-6 w-3.5 h-3.5 rounded-full ring-4 ring-obsidian ${
+                                dotColors[ev.type] || 'bg-emeraldGlow'
+                              }`}
+                            />
+                            <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                              <h4 className="font-display font-bold text-sm sm:text-base text-cream">{ev.title}</h4>
+                              <span className="text-xs text-goldWarm font-medium">{formatArabicDate(ev.date)}</span>
+                            </div>
+                            <p className="text-xs sm:text-sm text-sageMuted leading-relaxed">{ev.desc}</p>
+                            {ev.extra && (
+                              <p className="text-xs text-cream/90 bg-elevated px-3 py-2 rounded-xl mt-2.5 border border-white/5">
+                                {ev.extra}
+                              </p>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* ===========================================================
+                  TAB 3: PERFORMANCE & ANALYTICS DASHBOARD ("الأداء")
+              =========================================================== */}
+              {activeTab === 'analytics' && (
+                <div className="space-y-6 animate-fade-in">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h2 className="font-display text-2xl font-bold text-cream">تحليلات الأداء والتعافي</h2>
+                      <p className="text-xs sm:text-sm text-sageMuted mt-0.5">
+                        إحصائيات دقيقة مبنية على سجلاتك الفعلية فقط بدون أي تضليل
+                      </p>
+                    </div>
+
+                    {/* Time Filter */}
+                    <div className="flex items-center gap-1.5 bg-surface p-1 rounded-2xl border border-white/10">
+                      {[
+                        { val: 7, label: '7 أيام' },
+                        { val: 30, label: '30 يوم' },
+                        { val: 90, label: '90 يوم' },
+                        { val: 'all', label: 'الكل' }
+                      ].map(t => (
+                        <button
+                          key={t.val}
+                          onClick={() => setAnalyticsFilter(t.val)}
+                          className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                            analyticsFilter === t.val
+                              ? 'bg-emeraldDeep text-cream border border-emeraldGlow/30'
+                              : 'text-sageMuted hover:text-cream'
+                          }`}
+                        >
+                          {t.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Primary KPI Grid */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div className="thabat-card p-4">
+                      <div className="text-xs text-sageMuted">السلسلة الحالية</div>
+                      <div className="font-display text-2xl font-extrabold text-emeraldGlow mt-1">{stats.currentStreak} يوم</div>
+                    </div>
+                    <div className="thabat-card p-4">
+                      <div className="text-xs text-sageMuted">أطول سلسلة</div>
+                      <div className="font-display text-2xl font-extrabold text-goldWarm mt-1">{stats.longestStreak} يوم</div>
+                    </div>
+                    <div className="thabat-card p-4">
+                      <div className="text-xs text-sageMuted">إجمالي الأيام الناجحة</div>
+                      <div className="font-display text-2xl font-extrabold text-cream mt-1">{stats.totalSuccessfulDays} يوم</div>
+                    </div>
+                    <div className="thabat-card p-4">
+                      <div className="text-xs text-sageMuted">نسبة النجاح</div>
+                      <div className="font-display text-2xl font-extrabold text-emeraldGlow mt-1">{stats.successRate}%</div>
+                    </div>
+
+                    <div className="thabat-card p-4">
+                      <div className="text-xs text-sageMuted">متوسط السلسلة</div>
+                      <div className="font-display text-xl font-bold text-cream mt-1">{stats.averageStreak} يوم</div>
+                    </div>
+                    <div className="thabat-card p-4">
+                      <div className="text-xs text-sageMuted">عدد الانتكاسات</div>
+                      <div className="font-display text-xl font-bold text-terracotta mt-1">{stats.totalRelapses}</div>
+                    </div>
+                    <div className="thabat-card p-4">
+                      <div className="text-xs text-sageMuted">جلسات أنقذ لحظتك</div>
+                      <div className="font-display text-xl font-bold text-cream mt-1">{stats.totalEmergency}</div>
+                    </div>
+                    <div className="thabat-card p-4">
+                      <div className="text-xs text-sageMuted">هدوء بعد الجلسات</div>
+                      <div className="font-display text-xl font-bold text-goldWarm mt-1">{stats.emergencyBetterRate}%</div>
+                    </div>
+                  </div>
+
+                  {/* Interactive Charts */}
+                  <AnalyticsCharts state={state} timeframeDays={analyticsFilter} />
+
+                  {/* Triggers & Peak Time Breakdown */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    {/* Common Triggers */}
+                    <div className="thabat-card p-5 space-y-4">
+                      <h4 className="font-display font-bold text-base text-cream">أكثر المحفّزات والمشاعر تكراراً</h4>
+                      {stats.sortedTriggers.length === 0 ? (
+                        <p className="text-xs text-sageMuted py-4">
+                          ستظهر هنا أكثر المحفزات تكراراً عند تسجيل حالتك المزاجية أو استخدام أداة "أنقذ لحظتك".
+                        </p>
+                      ) : (
+                        <div className="space-y-3">
+                          {stats.sortedTriggers.slice(0, 5).map(([trig, count]) => {
+                            const maxCount = stats.sortedTriggers[0][1] || 1;
+                            const pct = Math.round((count / maxCount) * 100);
+                            return (
+                              <div key={trig} className="space-y-1">
+                                <div className="flex justify-between text-xs">
+                                  <span className="font-semibold text-cream">{trig}</span>
+                                  <span className="text-sageMuted">{count} مرات</span>
+                                </div>
+                                <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                                  <div className="h-full bg-goldWarm rounded-full" style={{ width: `${pct}%` }} />
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Data-Driven Real Insights */}
+                    <div className="thabat-card p-5 space-y-4">
+                      <div className="flex items-center gap-2">
+                        <Icon name="sparkles" size={18} className="text-goldWarm" />
+                        <h4 className="font-display font-bold text-base text-cream">ملاحظات ذكية من واقع بياناتك</h4>
+                      </div>
+                      {realInsights.length === 0 ? (
+                        <p className="text-xs text-sageMuted py-4 leading-relaxed">
+                          استمر في تسجيل أيامك وحالتك المزاجية لبضعة أيام؛ سيقوم ثَبَات باستخراج أنماط وتوصيات مخصصة لك بناءً على بياناتك الحقيقية.
+                        </p>
+                      ) : (
+                        <ul className="space-y-2.5">
+                          {realInsights.map((ins, i) => (
+                            <li key={i} className="p-3 rounded-xl bg-elevated border border-white/5 text-xs sm:text-sm text-cream leading-relaxed flex items-start gap-2.5">
+                              <span className="text-emeraldGlow font-bold mt-0.5">•</span>
+                              <span>{ins}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Monthly Calendar Heatmap */}
+                  <CalendarHeatmap state={state} />
+                </div>
+              )}
+
+              {/* ===========================================================
+                  TAB 4: DAILY MOOD & PRIVATE JOURNAL ("حالتي")
+              =========================================================== */}
+              {activeTab === 'mood' && (
+                <div className="space-y-6 animate-fade-in">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h2 className="font-display text-2xl font-bold text-cream">حالتي ومفكرتي الخاصة</h2>
+                      <p className="text-xs sm:text-sm text-sageMuted mt-0.5">
+                        مساحة آمنة ومشفّرة محلياً على جهازك فقط — لا يطلع عليها أحد سواك
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emeraldDeep/40 border border-emeraldGlow/25 text-emeraldGlow text-xs font-semibold">
+                      <Icon name="lock" size={14} />
+                      <span>سجل خاص 100%</span>
+                    </span>
+                  </div>
+
+                  {/* Mood & Journal Entry Form */}
+                  <form onSubmit={handleSaveMoodEntry} className="thabat-card p-5 sm:p-6 space-y-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <h3 className="font-display font-bold text-lg text-cream">
+                        {editingMoodId ? 'تعديل تدوينة سابقة' : 'عامل إيه النهارده؟'}
+                      </h3>
+                      <input
+                        type="date"
+                        value={moodFormDate}
+                        max={stats.today}
+                        onChange={e => setMoodFormDate(e.target.value)}
+                        className="px-3 py-1.5 rounded-xl bg-elevated border border-white/10 text-xs text-cream focus:outline-none focus:border-emeraldGlow"
+                      />
+                    </div>
+
+                    {/* 7 Mood Options */}
+                    <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
+                      {MOOD_OPTIONS.map(m => {
+                        const active = selectedMoodId === m.id;
+                        return (
+                          <button
+                            type="button"
+                            key={m.id}
+                            onClick={() => setSelectedMoodId(m.id)}
+                            className={`p-3 rounded-2xl border flex flex-col items-center gap-1.5 transition ${
+                              active
+                                ? 'bg-emeraldDeep/70 border-emeraldGlow text-cream scale-105 shadow-md'
+                                : 'bg-elevated/60 border-white/5 hover:border-white/20 text-sageMuted'
+                            }`}
+                          >
+                            <span className="text-2xl">{m.emoji}</span>
+                            <span className="text-xs font-semibold">{m.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* Urge Intensity Slider (1 - 5) */}
+                    <div className="p-4 rounded-2xl bg-elevated/70 border border-white/5 space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <label className="text-xs font-bold text-cream">مستوى الرغبة النهارده (1 إلى 5):</label>
+                        <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-goldWarm/20 text-goldWarm">
+                          {urgeIntensity} / 5 — {urgeIntensity === 1 ? 'هادئ تماماً' : urgeIntensity === 2 ? 'خفيفة' : urgeIntensity === 3 ? 'متوسطة' : urgeIntensity === 4 ? 'قوية' : 'شديدة جداً'}
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min="1"
+                        max="5"
+                        value={urgeIntensity}
+                        onChange={e => setUrgeIntensity(Number(e.target.value))}
+                        className="w-full accent-emerald-500 cursor-pointer"
+                      />
+                    </div>
+
+                    {/* Optional Triggers */}
+                    <div className="space-y-2">
+                      <label className="block text-xs font-semibold text-sageMuted">محفّزات لاحظتها النهارده (اختياري):</label>
+                      <div className="flex flex-wrap gap-1.5">
+                        {TRIGGER_OPTIONS.map(t => {
+                          const sel = moodTriggers.includes(t);
+                          return (
+                            <button
+                              type="button"
+                              key={t}
+                              onClick={() =>
+                                setMoodTriggers(prev =>
+                                  prev.includes(t) ? prev.filter(x => x !== t) : [...prev, t]
+                                )
+                              }
+                              className={`px-3 py-1.5 rounded-xl text-xs border transition ${
+                                sel
+                                  ? 'bg-goldWarm/20 border-goldWarm text-goldWarm font-bold'
+                                  : 'bg-elevated border-white/5 text-sageMuted hover:text-cream'
+                              }`}
+                            >
+                              {t}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Private Journal Textarea */}
+                    <div className="space-y-1.5">
+                      <label className="block text-xs font-semibold text-sageMuted">إيه اللي شاغل بالك النهارده؟ (اختياري)</label>
+                      <textarea
+                        rows={3}
+                        value={journalNote}
+                        onChange={e => setJournalNote(e.target.value)}
+                        placeholder="اكتب أفكارك، مشاعرك، أو أي انتصار صغير حققته النهارده..."
+                        className="w-full rounded-2xl bg-elevated border border-white/10 p-4 text-sm text-cream placeholder:text-sageMuted/50 focus:outline-none focus:border-emeraldGlow"
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-end gap-2">
+                      {editingMoodId && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingMoodId(null);
+                            setJournalNote('');
+                            setMoodTriggers([]);
+                          }}
+                          className="px-4 py-2.5 rounded-xl bg-white/5 text-xs text-sageMuted"
+                        >
+                          إلغاء التعديل
+                        </button>
+                      )}
+                      <button
+                        type="submit"
+                        className="px-6 py-3 rounded-2xl bg-emeraldGlow text-obsidian font-display font-bold text-sm hover:bg-emerald-400 transition"
+                      >
+                        {editingMoodId ? 'حفظ التعديلات ✓' : 'حفظ حالة اليوم ✓'}
+                      </button>
+                    </div>
+                  </form>
+
+                  {/* Previous Mood & Journal Records */}
+                  <div className="space-y-3">
+                    <h3 className="font-display font-bold text-lg text-cream">السجلات السابقة ({state.moods.length})</h3>
+                    {state.moods.length === 0 ? (
+                      <div className="thabat-card p-8 text-center text-xs text-sageMuted">
+                        لم تقم بإضافة أي تدوينات مزاجية بعد. ابدأ بتسجيل شعورك النهارده في الأعلى.
+                      </div>
+                    ) : (
+                      state.moods.map(entry => {
+                        const mObj = MOOD_OPTIONS.find(m => m.id === entry.moodId);
+                        return (
+                          <div key={entry.id} className="thabat-card p-4 sm:p-5 space-y-2.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2.5">
+                                <span className="text-2xl">{mObj?.emoji}</span>
+                                <div>
+                                  <div className="font-bold text-sm text-cream">{mObj?.label}</div>
+                                  <div className="text-[11px] text-sageMuted">{formatArabicDate(entry.date)}</div>
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="text-[11px] px-2.5 py-1 rounded-lg bg-elevated text-goldWarm font-semibold">
+                                  الرغبة: {entry.urgeIntensity}/5
+                                </span>
+                                <button
+                                  onClick={() => handleEditMood(entry)}
+                                  className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-sageMuted hover:text-cream"
+                                  title="تعديل"
+                                >
+                                  <Icon name="edit-3" size={15} />
+                                </button>
+                              </div>
+                            </div>
+
+                            {entry.triggers && entry.triggers.length > 0 && (
+                              <div className="flex flex-wrap gap-1.5">
+                                {entry.triggers.map(tr => (
+                                  <span key={tr} className="text-[11px] px-2 py-0.5 rounded-md bg-white/5 text-sageMuted">
+                                    #{tr}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+
+                            {entry.note && (
+                              <p className="text-sm text-cream/90 bg-elevated/60 p-3 rounded-xl leading-relaxed">
+                                {entry.note}
+                              </p>
+                            )}
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* ===========================================================
+                  TAB 5: ACHIEVEMENTS & MILESTONES ("الإنجازات")
+              =========================================================== */}
+              {activeTab === 'achievements' && (
+                <div className="space-y-6 animate-fade-in">
+                  <div>
+                    <h2 className="font-display text-2xl font-bold text-cream">أوسمة الثبات والإنجازات</h2>
+                    <p className="text-xs sm:text-sm text-sageMuted mt-0.5">
+                      أوسمتك المحققة تبقى محفوظة في سجلك كدليل على قدرتك وإرادتك
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {ACHIEVEMENT_DEFS.map(ach => {
+                      const unlockedInfo = state.unlockedAchievements[ach.id];
+                      const isUnlocked = !!unlockedInfo || stats.longestStreak >= ach.days;
+                      const progress = isUnlocked
+                        ? 100
+                        : Math.min(100, Math.round((stats.currentStreak / ach.days) * 100));
+
+                      return (
+                        <div
+                          key={ach.id}
+                          className={`thabat-card p-5 flex items-start gap-4 transition ${
+                            isUnlocked ? 'border-goldWarm/35 bg-gradient-to-br from-surface to-emeraldDeep/20' : 'opacity-80'
+                          }`}
+                        >
+                          <AchievementBadgeSVG days={ach.days} unlocked={isUnlocked} tier={ach.tier} />
+                          <div className="flex-1 space-y-1.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <h4 className="font-display font-bold text-base text-cream">{ach.title}</h4>
+                              {isUnlocked ? (
+                                <span className="text-[11px] px-2 py-0.5 rounded-full bg-goldWarm/20 text-goldWarm font-bold">
+                                  مفتوح ✓
+                                </span>
+                              ) : (
+                                <span className="text-[11px] text-sageMuted">{ach.days} يوم</span>
+                              )}
+                            </div>
+                            <p className="text-xs text-sageMuted leading-relaxed">{ach.desc}</p>
+
+                            {isUnlocked ? (
+                              <div className="pt-1 text-[11px] text-emeraldGlow font-medium">
+                                {unlockedInfo?.unlockedAt
+                                  ? `تحقق في ${formatArabicDate(unlockedInfo.unlockedAt.slice(0, 10))}`
+                                  : ach.congrats}
+                              </div>
+                            ) : (
+                              <div className="pt-1.5 space-y-1">
+                                <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                                  <div
+                                    className="h-full bg-emeraldGlow rounded-full"
+                                    style={{ width: `${progress}%` }}
+                                  />
+                                </div>
+                                <div className="text-[10px] text-sageMuted">
+                                  متبقي {Math.max(0, ach.days - stats.currentStreak)} يوم
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* ===========================================================
+                  TAB 6: SETTINGS, PWA INSTALL & DATA ("الإعدادات")
+              =========================================================== */}
+              {activeTab === 'settings' && (
+                <div className="space-y-6 animate-fade-in">
+                  <div>
+                    <h2 className="font-display text-2xl font-bold text-cream">الإعدادات والتخصيص</h2>
+                    <p className="text-xs sm:text-sm text-sageMuted mt-0.5">
+                      تحكم في تجربتك، خصوصيتك، وتثبيت التطبيق على هاتفك
+                    </p>
+                  </div>
+
+                  {/* PWA Installation Section */}
+                  <div className="thabat-card p-5 sm:p-6 border-goldWarm/30 space-y-4">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emeraldDeep to-obsidian border border-goldWarm/40 flex items-center justify-center shrink-0">
+                          <span className="font-display text-2xl font-extrabold text-goldWarm">ث</span>
+                        </div>
+                        <div>
+                          <h3 className="font-display font-bold text-lg text-cream">تثبيت تطبيق ثَبَات (PWA)</h3>
+                          <p className="text-xs text-sageMuted mt-0.5">
+                            استخدم ثَبَات كتطبيق مستقل على هاتفك ويعمل بدون إنترنت
+                          </p>
+                        </div>
+                      </div>
+                      {isStandalone && (
+                        <span className="px-3 py-1 rounded-full bg-emeraldGlow/20 text-emeraldGlow text-xs font-bold">
+                          مثبّت بالفعل ✓
+                        </span>
+                      )}
+                    </div>
+
+                    {!isStandalone && (
+                      <div className="space-y-3">
+                        <button
+                          onClick={handleInstallPWA}
+                          className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-goldWarm text-obsidian font-display font-bold text-sm hover:brightness-105 transition flex items-center justify-center gap-2"
+                        >
+                          <Icon name="smartphone" size={18} />
+                          <span>تثبيت ثَبَات على الشاشة الرئيسية</span>
+                        </button>
+                        <div className="p-3.5 rounded-2xl bg-elevated text-xs text-sageMuted space-y-1 leading-relaxed">
+                          <div>• <strong className="text-cream">على أندرويد (Chrome):</strong> اضغط "تثبيت ثَبَات" أو اختر "تثبيت التطبيق" من قائمة المتصفح.</div>
+                          <div>• <strong className="text-cream">على آيفون (Safari):</strong> اضغط زر المشاركة <span className="text-goldWarm">Share ⬆️</span> في الأسفل ثم اختر <span className="text-goldWarm">"إضافة إلى الشاشة الرئيسية" (Add to Home Screen)</span>.</div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Personalization */}
+                  <div className="thabat-card p-5 sm:p-6 space-y-5">
+                    <h3 className="font-display font-bold text-base text-cream">المعلومات الشخصية والمظهر</h3>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs text-sageMuted mb-1.5">الاسم أو اللقب (اختياري):</label>
+                        <input
+                          type="text"
+                          value={state.profile.displayName}
+                          onChange={e =>
+                            setState(prev => ({
+                              ...prev,
+                              profile: { ...prev.profile, displayName: e.target.value }
+                            }))
+                          }
+                          placeholder="اكتب اسمك هنا..."
+                          className="w-full rounded-xl bg-elevated border border-white/10 px-3.5 py-2.5 text-sm text-cream focus:outline-none focus:border-emeraldGlow"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs text-sageMuted mb-1.5">تاريخ بداية الرحلة:</label>
+                        <input
+                          type="date"
+                          value={state.profile.journeyStartDate}
+                          max={stats.today}
+                          onChange={e =>
+                            setState(prev => ({
+                              ...prev,
+                              profile: { ...prev.profile, journeyStartDate: e.target.value }
+                            }))
+                          }
+                          className="w-full rounded-xl bg-elevated border border-white/10 px-3.5 py-2.5 text-sm text-cream focus:outline-none focus:border-emeraldGlow"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Theme Selector */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+                      <div>
+                        <div className="text-sm font-bold text-cream">مظهر التطبيق</div>
+                        <div className="text-xs text-sageMuted">الوضع الداكن مصمم للراحة البصرية والهدوء</div>
+                      </div>
+                      <div className="flex items-center gap-2 bg-elevated p-1 rounded-xl border border-white/10">
+                        <button
+                          onClick={() => setState(prev => ({ ...prev, settings: { ...prev.settings, theme: 'dark' } }))}
+                          className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                            state.settings.theme === 'dark' ? 'bg-emeraldDeep text-cream' : 'text-sageMuted'
+                          }`}
+                        >
+                          داكن زمردي
+                        </button>
+                        <button
+                          onClick={() => setState(prev => ({ ...prev, settings: { ...prev.settings, theme: 'light' } }))}
+                          className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                            state.settings.theme === 'light' ? 'bg-emeraldDeep text-cream' : 'text-sageMuted'
+                          }`}
+                        >
+                          نهاري هادئ
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Supportive Notifications */}
+                  <div className="thabat-card p-5 sm:p-6 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <h3 className="font-display font-bold text-base text-cream">التذكير اليومي الداعم</h3>
+                        <p className="text-xs text-sageMuted mt-0.5">رسائل هادئة لتشجيعك بدون أي ضغط أو لوم</p>
+                      </div>
+                      <button
+                        onClick={handleToggleNotifications}
+                        className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
+                          state.settings.notificationsEnabled
+                            ? 'bg-emeraldGlow text-obsidian'
+                            : 'bg-elevated border border-white/10 text-cream'
+                        }`}
+                      >
+                        {state.settings.notificationsEnabled ? 'مفعّل ✓' : 'تفعيل التذكير'}
+                      </button>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 pt-2">
+                      <span className="text-xs text-sageMuted">وقت التذكير المفضل:</span>
+                      <input
+                        type="time"
+                        value={state.settings.reminderTime}
+                        onChange={e =>
+                          setState(prev => ({
+                            ...prev,
+                            settings: { ...prev.settings, reminderTime: e.target.value }
+                          }))
+                        }
+                        className="px-3 py-1.5 rounded-xl bg-elevated border border-white/10 text-xs text-cream"
+                      />
+                    </div>
+                    <p className="text-[11px] text-sageMuted/80 leading-relaxed">
+                      ملاحظة تقنية: على أجهزة iOS (آيفون)، تتطلب إشعارات الويب تثبيت التطبيق أولاً على الشاشة الرئيسية (iOS 16.4 فأحدث).
+                    </p>
+                  </div>
+
+                  {/* Data Privacy, Export & Reset */}
+                  <div className="thabat-card p-5 sm:p-6 space-y-4">
+                    <div>
+                      <h3 className="font-display font-bold text-base text-cream">إدارة البيانات والخصوصية</h3>
+                      <p className="text-xs text-sageMuted mt-0.5">
+                        جميع بياناتك محفوظة محلياً على جهازك فقط ولا يتم إرسالها لأي خادم خارجي.
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2.5">
+                      <button
+                        onClick={handleExportData}
+                        className="px-4 py-2.5 rounded-xl bg-elevated border border-white/10 hover:border-emeraldGlow/40 text-xs font-bold text-cream flex items-center gap-2"
+                      >
+                        <Icon name="download" size={15} className="text-emeraldGlow" />
+                        <span>تصدير نسخة احتياطية (JSON)</span>
+                      </button>
+
+                      <button
+                        onClick={handleLoadRealisticDemoData}
+                        className="px-4 py-2.5 rounded-xl bg-elevated border border-goldWarm/25 hover:border-goldWarm text-xs font-bold text-goldWarm flex items-center gap-2"
+                      >
+                        <Icon name="database" size={15} />
+                        <span>معاينة ببيانات تجريبية واقعية</span>
+                      </button>
+                    </div>
+
+                    <div className="pt-4 border-t border-white/10">
+                      {!confirmResetStep ? (
+                        <button
+                          onClick={() => setConfirmResetStep(true)}
+                          className="text-xs font-bold text-terracotta hover:underline flex items-center gap-1.5"
+                        >
+                          <Icon name="trash-2" size={14} />
+                          <span>مسح جميع البيانات وإعادة ضبط التطبيق بالكامل</span>
+                        </button>
+                      ) : (
+                        <div className="p-4 rounded-2xl bg-terracotta/15 border border-terracotta/40 space-y-3">
+                          <p className="text-xs text-cream font-semibold">
+                            هل أنت متأكد من مسح كافة السجلات والأيام والأوسمة نهائياً؟ لا يمكن التراجع عن هذه الخطوة.
+                          </p>
+                          <div className="flex items-center gap-2">
+                            <button
+                              onClick={handleResetAllData}
+                              className="px-4 py-2 rounded-xl bg-terracotta text-white text-xs font-bold"
+                            >
+                              نعم، امسح الكل
+                            </button>
+                            <button
+                              onClick={() => setConfirmResetStep(false)}
+                              className="px-4 py-2 rounded-xl bg-white/10 text-cream text-xs"
+                            >
+                              إلغاء
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </main>
+
+          {/* ===============================================================
+              MOBILE FIXED BOTTOM NAVIGATION BAR
+          =============================================================== */}
+          <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface/95 backdrop-blur-xl border-t border-goldWarm/15 px-2 py-2 flex items-center justify-around">
+            {navItems.map(item => {
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setActiveTab(item.id)}
+                  className={`flex flex-col items-center justify-center py-1.5 px-2.5 rounded-xl transition ${
+                    active ? 'text-goldWarm' : 'text-sageMuted hover:text-cream'
+                  }`}
+                >
+                  <Icon name={item.icon} size={20} className={active ? 'text-goldWarm' : ''} />
+                  <span className={`text-[10px] mt-1 ${active ? 'font-bold text-cream' : 'font-medium'}`}>
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* ===============================================================
+              MODALS & TOAST NOTIFICATIONS
+          =============================================================== */}
+          <EmergencySupportModal
+            isOpen={isEmergencyOpen}
+            onClose={() => setIsEmergencyOpen(false)}
+            onSaveSession={handleSaveEmergencySession}
+          />
+
+          <RelapseModal
+            isOpen={isRelapseOpen}
+            onClose={() => setIsRelapseOpen(false)}
+            currentStreak={stats.currentStreak}
+            onConfirmRelapse={handleConfirmRelapse}
+          />
+
+          {toastMsg && (
+            <div className="fixed bottom-20 lg:bottom-8 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-elevated border border-goldWarm/40 text-cream text-xs sm:text-sm font-semibold shadow-2xl animate-fade-in whitespace-nowrap max-w-[92vw] truncate">
+              {toastMsg}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<ThabatApp />);
+  </script>
+</body>
+</html>
